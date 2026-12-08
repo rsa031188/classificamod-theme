@@ -2,7 +2,7 @@
 /**
  * Plugin Name: ClassificaMod Core
  * Description: Núcleo independente de classificados: anúncios, taxonomias, campos, REST API e regras de negócio.
- * Version: 1.3.5
+ * Version: 1.3.6
  * Requires at least: 6.4
  * Requires PHP: 8.1
  * Author: ClassificaMod
@@ -11,7 +11,7 @@
 if ( ! defined( 'ABSPATH' ) ) { exit; }
 if ( defined( 'CLASSIFICAMOD_CORE_BOOTSTRAPPED' ) ) { return; }
 define( 'CLASSIFICAMOD_CORE_BOOTSTRAPPED', true );
-define( 'CLASSIFICAMOD_CORE_VERSION', '1.3.5' );
+define( 'CLASSIFICAMOD_CORE_VERSION', '1.3.6' );
 define( 'CLASSIFICAMOD_CORE_FILE', __FILE__ );
 define( 'CLASSIFICAMOD_CORE_DIR', plugin_dir_path( __FILE__ ) );
 function classificamod_core_enqueue_styles() { wp_enqueue_style( 'classificamod-core-forms', plugins_url( 'assets/css/forms.css', __FILE__ ), array(), CLASSIFICAMOD_CORE_VERSION ); }
