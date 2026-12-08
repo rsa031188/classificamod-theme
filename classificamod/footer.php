@@ -1,0 +1,1 @@
+</main><footer class="site-footer"><div class="cm-container footer-grid"><p>© <?php echo esc_html(date_i18n('Y')); ?> <?php bloginfo('name'); ?> — <?php esc_html_e('classificados online. Todos os direitos reservados.','classificamod'); ?></p><?php wp_nav_menu(array('theme_location'=>'footer','fallback_cb'=>false)); ?></div></footer><?php wp_footer(); ?></body></html>

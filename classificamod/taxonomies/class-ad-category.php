@@ -1,0 +1,1 @@
+<?php if(!defined('ABSPATH'))exit; function classificamod_ad_category(){register_taxonomy('ad_category','ad',array('labels'=>array('name'=>__('Categorias','classificamod')),'hierarchical'=>true,'show_in_rest'=>true,'show_admin_column'=>true,'rewrite'=>array('slug'=>'categoria-anuncio')));} add_action('init','classificamod_ad_category');

@@ -1,0 +1,2 @@
+<?php
+if(!defined('ABSPATH'))exit; function classificamod_plan_cpt(){register_post_type('plan',array('labels'=>array('name'=>__('Planos','classificamod'),'singular_name'=>__('Plano','classificamod')),'public'=>true,'show_in_rest'=>true,'menu_icon'=>'dashicons-tickets-alt','supports'=>array('title','editor','thumbnail','excerpt'),'capability_type'=>'post','rewrite'=>array('slug'=>'plano')));} add_action('init','classificamod_plan_cpt');

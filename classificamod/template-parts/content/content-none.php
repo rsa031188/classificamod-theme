@@ -1,0 +1,1 @@
+<div class="cm-sidebar"><h2><?php esc_html_e('Nenhum anúncio encontrado','classificamod'); ?></h2><p><?php esc_html_e('Tente alterar os termos da busca.','classificamod'); ?></p></div>

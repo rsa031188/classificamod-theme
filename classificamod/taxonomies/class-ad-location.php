@@ -1,0 +1,1 @@
+<?php if(!defined('ABSPATH'))exit; function classificamod_ad_location(){register_taxonomy('ad_location','ad',array('labels'=>array('name'=>__('Localizações','classificamod')),'hierarchical'=>true,'show_in_rest'=>true,'show_admin_column'=>true,'rewrite'=>array('slug'=>'localizacao')));} add_action('init','classificamod_ad_location');
