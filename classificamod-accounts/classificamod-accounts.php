@@ -2,14 +2,14 @@
 /**
  * Plugin Name: ClassificaMod Accounts
  * Description: Controle profissional de contas, vendedores, perfis, planos e recursos premium para ClassificaMod.
- * Version: 1.1.2
+ * Version: 1.1.3
  * Requires at least: 6.4
  * Requires PHP: 8.1
  * Author: ClassificaMod
  * Text Domain: classificamod-accounts
  */
 if ( ! defined( 'ABSPATH' ) ) { exit; }
-define( 'CLASSIFICAMOD_ACCOUNTS_VERSION', '1.1.2' );
+define( 'CLASSIFICAMOD_ACCOUNTS_VERSION', '1.1.3' );
 define( 'CLASSIFICAMOD_ACCOUNTS_DIR', plugin_dir_path( __FILE__ ) );
 function classificamod_accounts_enqueue_styles() { wp_enqueue_style( 'classificamod-accounts', plugins_url( 'assets/css/accounts.css', __FILE__ ), array(), CLASSIFICAMOD_ACCOUNTS_VERSION ); }
 add_action( 'wp_enqueue_scripts', 'classificamod_accounts_enqueue_styles', 21 );
