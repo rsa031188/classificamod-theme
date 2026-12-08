@@ -6,7 +6,7 @@ Versão atual: **1.1.0**.
 
 ## Instalação
 
-1. Instale e ative este ZIP em **Plugins > Adicionar novo > Enviar plugin**.
+1. Copie a pasta `classificamod-core` para `wp-content/plugins/` e ative-a em **Plugins**.
 2. Ative depois o tema ClassificaMod.
 3. Salve **Configurações > Links permanentes** após a ativação.
 

@@ -4,7 +4,7 @@ Tema WordPress independente para portais de classificados, compatível com WordP
 
 ## Instalação
 
-1. Comprima a pasta `classificamod` ou use o ZIP fornecido.
+1. Copie a pasta `classificamod` para `wp-content/themes/` e ative-a em **Aparência > Temas**.
 2. No WordPress, abra **Aparência > Temas > Adicionar novo > Enviar tema**.
 3. Ative o tema e visite **Configurações > Links permanentes** para salvar as regras.
 4. Cadastre menus em **Aparência > Menus** e personalize em **Aparência > Personalizar**.

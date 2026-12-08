@@ -1,7 +1,7 @@
 <?php
 if ( ! defined( 'ABSPATH' ) ) { exit; }
 class ClassificaMod_Account_Forms {
-    public function __construct() { add_shortcode( 'cm_account_register', array( $this, 'register' ) ); add_shortcode( 'cm_account_login', array( $this, 'login' ) ); add_shortcode( 'cm_account_dashboard', array( $this, 'dashboard' ) ); add_shortcode( 'cm_account_profile', array( $this, 'profile' ) ); add_shortcode( 'listing_register', array( $this, 'register' ) ); add_shortcode( 'listing_login', array( $this, 'login' ) ); add_shortcode( 'listing_account', array( $this, 'dashboard' ) ); add_action( 'init', array( $this, 'process' ) ); }
+    public function __construct() { add_shortcode( 'cm_account_register', array( $this, 'register' ) ); add_shortcode( 'cm_account_login', array( $this, 'login' ) ); add_shortcode( 'cm_account_dashboard', array( $this, 'dashboard' ) ); add_shortcode( 'cm_account_profile', array( $this, 'profile' ) ); add_action( 'init', array( $this, 'process' ) ); }
     public function process() {
         if ( empty( $_POST['cm_accounts_nonce'] ) || ! wp_verify_nonce( sanitize_text_field( wp_unslash( $_POST['cm_accounts_nonce'] ) ), 'cm_accounts_action' ) ) { return; }
         $action = sanitize_key( $_POST['cm_action'] ?? '' );
