@@ -1,0 +1,1 @@
+<?php if(!defined('ABSPATH'))exit; function classificamod_breadcrumb_module(){if(is_singular('ad')||is_singular('listing')) classificamod_breadcrumbs();} add_action('classificamod_before_content','classificamod_breadcrumb_module');

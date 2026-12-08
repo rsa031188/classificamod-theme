@@ -1,0 +1,2 @@
+<?php
+if(!defined('ABSPATH'))exit; function classificamod_review_cpt(){register_post_type('review',array('labels'=>array('name'=>__('Avaliações','classificamod'),'singular_name'=>__('Avaliação','classificamod')),'public'=>false,'show_ui'=>true,'show_in_rest'=>true,'menu_icon'=>'dashicons-star-filled','supports'=>array('title','editor','author','custom-fields')));} add_action('init','classificamod_review_cpt');

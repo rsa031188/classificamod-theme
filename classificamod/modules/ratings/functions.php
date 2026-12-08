@@ -1,0 +1,1 @@
+<?php if(!defined('ABSPATH'))exit; function classificamod_rating_stars(){if(!is_singular('ad')&&!is_singular('listing'))return; echo '<div class="cm-rating" aria-label="'.esc_attr__('Avaliação do anúncio','classificamod').'">★★★★★</div>'; } add_action('classificamod_after_ad_content','classificamod_rating_stars');

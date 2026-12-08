@@ -1,0 +1,1 @@
+<?php if(!defined('ABSPATH'))exit; function classificamod_favorites_shortcode(){return '<button class="button cm-favorite" type="button" data-post="'.esc_attr(get_the_ID()).'">'.esc_html__('♡ Favoritar','classificamod').'</button>';} add_shortcode('classificamod_favorites','classificamod_favorites_shortcode');

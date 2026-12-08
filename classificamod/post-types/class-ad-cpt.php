@@ -1,0 +1,2 @@
+<?php
+if(!defined('ABSPATH'))exit; function classificamod_ad_cpt(){register_post_type('ad',array('labels'=>array('name'=>__('Anúncios','classificamod'),'singular_name'=>__('Anúncio','classificamod'),'add_new_item'=>__('Adicionar anúncio','classificamod')),'public'=>true,'show_in_rest'=>true,'menu_icon'=>'dashicons-megaphone','supports'=>array('title','editor','thumbnail','excerpt','author','custom-fields','comments'),'capability_type'=>array('ad','ads'),'map_meta_cap'=>true,'rewrite'=>array('slug'=>'anuncio'),'has_archive'=>true));} add_action('init','classificamod_ad_cpt');

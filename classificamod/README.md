@@ -1,0 +1,65 @@
+# ClassificaMod
+
+Tema WordPress independente para portais de classificados, compatível com WordPress 6.4+ e PHP 8.1+.
+
+## Instalação
+
+1. Comprima a pasta `classificamod` ou use o ZIP fornecido.
+2. No WordPress, abra **Aparência > Temas > Adicionar novo > Enviar tema**.
+3. Ative o tema e visite **Configurações > Links permanentes** para salvar as regras.
+4. Cadastre menus em **Aparência > Menus** e personalize em **Aparência > Personalizar**.
+
+## Módulos
+
+Em **Aparência > Módulos do Tema**, ative ou desative Featured Ads, Ratings, Plans, Favorites, Contact Form, WhatsApp, SEO Schema e Breadcrumbs. O loader carrega somente módulos ativos; cada módulo possui `module.json` e `functions.php` autocontidos.
+
+Shortcodes incluídos: `[classificamod_featured limit="6"]` e `[classificamod_favorites]`.
+
+## CPTs e taxonomias
+
+CPTs: `ad`, `plan`, `review`. Taxonomias: `ad_category`, `ad_type`, `ad_condition`, `ad_location`. Os metadados do anúncio são expostos na REST API. A implementação usa capacidades próprias no CPT de anúncios para permitir delegação a plugins de membership.
+
+## Hooks públicos
+
+- `classificamod_before_content`: antes do conteúdo de anúncio.
+- `classificamod_after_ad_content`: depois da descrição no single.
+- `classificamod_plan_max_ads`: filtra o limite de anúncios por usuário (`$limit, $user_id`).
+- `classificamod_integration_{slug}_enabled`: ponto de integração para plugins assumirem Google Maps, reCAPTCHA, WhatsApp, Stripe/Pagar.me, Mailchimp ou Brevo.
+- `classificamod_after_login_redirect`: extensão de redirecionamento após login.
+- `classificamod_before_profile_render`: extensão da área de perfil.
+
+Exemplo: `add_filter('classificamod_plan_max_ads', fn($limit,$user_id)=>50, 10, 2);`
+
+## Como adicionar módulo
+
+Crie `modules/meu-modulo/module.json` com `name`, `description`, `version`, `dependencies` e `settings_schema`. Depois crie `functions.php`, adicione o slug ao retorno de `classificamod_available_modules()` e conecte funções a hooks do WordPress ou do tema. Evite saída sem escape e valide nonces em ações administrativas/AJAX.
+
+## Compatibilidade
+
+A base é compatível com Gutenberg, Yoast SEO, Rank Math, ACF, WooCommerce opcional e plugins de formulário. O tema não depende desses plugins. Breadcrumbs detecta Yoast/Rank Math; o conteúdo do anúncio permanece editável no editor de blocos; as credenciais de integrações ficam apenas no painel próprio. Contact Form 7, WPForms e Fluent Forms podem assumir o formulário por filtros ou integração posterior.
+
+## Segurança, performance e acessibilidade
+
+- Escapamento nas saídas e sanitização de entradas.
+- Nonces e `manage_options` no painel de módulos; campos da Settings API com sanitização.
+- Imagens com lazy loading, assets sem dependências externas e script com estratégia defer.
+- HTML semântico, labels associados, foco visível, `aria-label`, contraste baseado em paleta escura/clara e suporte a `prefers-reduced-motion`.
+- JSON-LD no módulo SEO Schema e cache-ready por não definir cookies prematuramente.
+
+## Checklist de teste
+
+- [ ] Ativar com `WP_DEBUG=true` sem notices.
+- [ ] Criar anúncio com imagem, preço, condição e localização.
+- [ ] Verificar arquivo, single, taxonomias e busca `post_type=ad`.
+- [ ] Alternar cada módulo e validar que o front continua carregando.
+- [ ] Testar Customizer, modo escuro, teclado e viewport 320/768/1024/1440px.
+- [ ] Verificar permissões de usuário, nonce, uploads e conteúdo não confiável.
+- [ ] Testar com Yoast SEO, Contact Form 7 e WP User Frontend sem dependências obrigatórias.
+
+Esta entrega é uma base funcional extensível. Pagamentos e integrações de terceiros permanecem deliberadamente sob responsabilidade de plugins especializados.
+
+## Fluxos de usuário implementados
+
+Com o ClassificaMod Core e o ClassificaMod Accounts ativos, o usuário consegue criar conta, entrar, editar o perfil e acompanhar os próprios anúncios. A página **Publicar anúncio** agora aceita título, categoria, condição, descrição, preço, negociação, cidade, estado, telefone, WhatsApp e até oito fotos; a primeira foto vira a capa e as demais aparecem na galeria.
+
+A busca usa o CPT `listing` e aceita texto, categoria, condição, estado, faixa de preço e ordenação por preço. O endpoint `GET /wp-json/classificamod/v1/listings` aceita os mesmos filtros com os parâmetros `search`, `category`, `condition`, `state`, `min_price`, `max_price` e `sort=price_asc|price_desc`.

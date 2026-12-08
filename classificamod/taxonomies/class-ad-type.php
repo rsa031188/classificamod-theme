@@ -1,0 +1,1 @@
+<?php if(!defined('ABSPATH'))exit; function classificamod_ad_type(){register_taxonomy('ad_type','ad',array('labels'=>array('name'=>__('Tipos de anúncio','classificamod')),'hierarchical'=>false,'show_in_rest'=>true,'show_admin_column'=>true));} add_action('init','classificamod_ad_type');

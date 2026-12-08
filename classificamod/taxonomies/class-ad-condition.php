@@ -1,0 +1,1 @@
+<?php if(!defined('ABSPATH'))exit; function classificamod_ad_condition(){register_taxonomy('ad_condition','ad',array('labels'=>array('name'=>__('Condições','classificamod')),'hierarchical'=>false,'show_in_rest'=>true,'show_admin_column'=>true));} add_action('init','classificamod_ad_condition');

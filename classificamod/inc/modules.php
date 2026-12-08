@@ -1,0 +1,9 @@
+<?php
+if ( ! defined( 'ABSPATH' ) ) { exit; }
+function classificamod_available_modules(){ return array('featured-ads','ratings','plans','favorites','contact-form','whatsapp-button','seo-schema','breadcrumbs'); }
+function classificamod_active_modules(){ $active=get_option('classificamod_active_modules'); if(!is_array($active)) $active=classificamod_available_modules(); return array_values(array_intersect($active,classificamod_available_modules())); }
+function classificamod_modules_menu(){ add_theme_page(__('Módulos do Tema','classificamod'),__('Módulos do Tema','classificamod'),'manage_options','classificamod-modules','classificamod_modules_page'); }
+add_action('admin_menu','classificamod_modules_menu');
+function classificamod_modules_page(){ if(!current_user_can('manage_options'))return; $active=classificamod_active_modules(); echo '<div class="wrap"><h1>'.esc_html__('Módulos do Tema','classificamod').'</h1><form method="post">'.wp_nonce_field('classificamod_save_modules','classificamod_modules_nonce',true,false).'<p>'.esc_html__('Ative apenas os recursos que deseja carregar.','classificamod').'</p>'; foreach(classificamod_available_modules() as $slug){$on=in_array($slug,$active,true); echo '<p><label><input type="checkbox" name="classificamod_modules[]" value="'.esc_attr($slug).'" '.checked($on,true,false).'> '.esc_html(ucwords(str_replace('-',' ',$slug))).'</label></p>';} submit_button(__('Salvar módulos','classificamod')); echo '</form></div>'; }
+function classificamod_save_modules(){ if(isset($_POST['classificamod_modules_nonce'])&&wp_verify_nonce(sanitize_text_field(wp_unslash($_POST['classificamod_modules_nonce'])),'classificamod_save_modules')&&current_user_can('manage_options')){ update_option('classificamod_active_modules',array_map('sanitize_key',(array)($_POST['classificamod_modules']??array()))); } }
+add_action('admin_init','classificamod_save_modules');
