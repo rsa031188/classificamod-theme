@@ -1,0 +1,9 @@
+#adminmenumain,
+#adminmenuback {
+    display: none !important;
+}
+
+#wpcontent,
+#wpfooter {
+    margin-left: 0 !important;
+}
