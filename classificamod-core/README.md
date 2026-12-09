@@ -46,6 +46,12 @@ A estrutura está preparada para módulos independentes de localização, lojas,
 
 Entradas são sanitizadas, saídas escapadas, publicação frontend usa nonce e capability, e o endpoint de criação exige usuário autorizado. Para produção, configure moderação, política de uploads, privacidade e gateways em plugins complementares especializados.
 
+## Acesso público aos anúncios
+
+Anúncios `listing` com status `publish` podem ser vistos por visitantes nas páginas individuais e no arquivo público do CPT; suas URLs permanecem acessíveis para indexação. Itens `private`, `pending` e demais status não públicos continuam sujeitos às regras de visibilidade e capacidade do WordPress.
+
+A leitura pública não libera operações de escrita: o formulário de publicação exige usuário conectado, o endpoint REST de criação exige a capacidade `publish_posts` e a edição continua sujeita às capacidades próprias do CPT. Contas, favoritos e contato não foram alterados. O modelo legado `ad` permanece disponível para compatibilidade; esta etapa não migra nem remove esse modelo.
+
 ## Permissões do Administrador
 
 Na ativação e em cada carregamento do plugin, o papel nativo `administrator` recebe as capacidades customizadas do ClassificaMod, incluindo `manage_classificamod`, gerenciamento completo de `listing`, `listing_plan` e `listing_review`, edição de anúncios de outros usuários, publicação, exclusão, moderação e leitura de itens privados. Essas capacidades não são concedidas automaticamente a assinantes, autores ou editores.
