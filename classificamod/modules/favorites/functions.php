@@ -1,1 +1,6 @@
-<?php if(!defined('ABSPATH'))exit; function classificamod_favorites_shortcode(){return '<button class="button cm-favorite" type="button" data-post="'.esc_attr(get_the_ID()).'">'.esc_html__('♡ Favoritar','classificamod').'</button>';} add_shortcode('classificamod_favorites','classificamod_favorites_shortcode');
+<?php
+if ( ! defined( 'ABSPATH' ) ) { exit; }
+function classificamod_favorites_shortcode() {
+    return function_exists( 'classificamod_listing_favorite_button' ) ? classificamod_listing_favorite_button( get_the_ID() ) : '';
+}
+add_shortcode( 'classificamod_favorites', 'classificamod_favorites_shortcode' );

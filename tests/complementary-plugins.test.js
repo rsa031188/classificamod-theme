@@ -19,11 +19,12 @@ for (const plugin of plugins) {
   });
 }
 
-test('boost and reviews do not infer paid eligibility from redirects or metadata', () => {
+test('boost and reviews do not infer paid eligibility from client parameters or legacy metadata', () => {
   const boost = fs.readFileSync(path.join(root, 'classificamod-boost', 'classificamod-boost.php'), 'utf8');
   const reviews = fs.readFileSync(path.join(root, 'classificamod-reviews', 'classificamod-reviews.php'), 'utf8');
   assert.match(boost, /classificamod_payments_is_confirmed/);
-  assert.doesNotMatch(boost, /GET.*paid|redirect|metadata legado/);
+  assert.doesNotMatch(boost, /\$_(?:GET|REQUEST)\s*\[\s*['"](?:paid|payment_status)['"]\s*\]/);
+  assert.doesNotMatch(boost, /cm_account_plan|cm_premium_expires_at/);
   assert.match(reviews, /classificamod_reviews_verified_purchase/);
   assert.match(reviews, /status='approved'/);
 });
@@ -45,6 +46,28 @@ test('payments derives amount and currency server-side and rejects terminal tran
   assert.match(payments, /payment_mismatch/);
   assert.match(payments, /terminal_status/);
   assert.doesNotMatch(payments, /get_param\(\s*['"]amount['"]\s*\)/);
+});
+
+test('payment webhook events are durable, idempotent, and transition atomically', () => {
+  const payments = fs.readFileSync(path.join(root, 'classificamod-payments', 'classificamod-payments.php'), 'utf8');
+  assert.match(payments, /CREATE TABLE \$events_table/);
+  assert.match(payments, /INSERT IGNORE INTO \$events_table .*SELECT id,reference,gateway_event_id,status,updated_at FROM \$table/);
+  assert.match(payments, /WHERE id=%d AND status=%s/);
+  assert.match(payments, /'confirmed' === \$event_row->status && 'confirmed' === \$current_status/);
+  assert.match(payments, /'refunded' === \$event_row->status && 'refunded' === \$current_status/);
+  assert.match(payments, /'confirmed' === \$row->status && 'refunded' === \$status/);
+  assert.match(payments, /payment_transaction_failed/);
+  assert.match(payments, /SELECT id,user_id,listing_id,plan_id,status,amount,currency FROM \$table/);
+});
+
+test('listing limits are serialized across REST and frontend creation while zero stays unlimited', () => {
+  const rest = fs.readFileSync(path.join(root, 'classificamod-core', 'includes', 'class-rest.php'), 'utf8');
+  const shortcodes = fs.readFileSync(path.join(root, 'classificamod-core', 'includes', 'class-shortcodes.php'), 'utf8');
+  assert.match(rest, /SELECT GET_LOCK\(%s, 5\)/);
+  assert.match(rest, /SELECT RELEASE_LOCK\(%s\)/);
+  assert.match(rest, /\$limit > 0 && \$count >= \$limit/);
+  assert.match(rest, /classificamod_core_create_listing_with_limit\(\s*\$user_id,\s*\$limit/);
+  assert.match(shortcodes, /classificamod_core_create_listing_with_limit\(\s*\$user_id,\s*\$limit/);
 });
 
 test('boost requires explicit boost feature or confirmed linked payment', () => {
