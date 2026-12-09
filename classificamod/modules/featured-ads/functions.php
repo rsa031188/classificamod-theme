@@ -3,14 +3,21 @@ if ( ! defined( 'ABSPATH' ) ) { exit; }
 
 function classificamod_featured_shortcode( $atts ) {
     $a = shortcode_atts( array( 'limit' => 6 ), $atts );
-    $q = new WP_Query( array(
-        'post_type' => post_type_exists( 'listing' ) ? 'listing' : 'ad',
-        'post_status' => 'publish',
-        'posts_per_page' => min( 20, max( 1, absint( $a['limit'] ) ) ),
-        'meta_key' => '_listing_featured',
-        'meta_value' => 1,
-        'orderby' => array( 'meta_value_num' => 'DESC', 'date' => 'DESC' ),
-    ) );
+    $limit = min( 20, max( 1, absint( $a['limit'] ) ) );
+    if ( function_exists( 'classificamod_boost_sponsored_listing_ids' ) ) {
+        $ids = classificamod_boost_sponsored_listing_ids( $limit );
+        $args = array( 'post_type' => 'listing', 'post_status' => 'publish', 'posts_per_page' => $limit, 'post__in' => $ids ?: array( 0 ), 'orderby' => 'post__in' );
+    } else {
+        $args = array(
+            'post_type' => post_type_exists( 'listing' ) ? 'listing' : 'ad',
+            'post_status' => 'publish',
+            'posts_per_page' => $limit,
+            'meta_key' => '_listing_featured',
+            'meta_value' => 1,
+            'orderby' => array( 'meta_value_num' => 'DESC', 'date' => 'DESC' ),
+        );
+    }
+    $q = new WP_Query( $args );
     ob_start();
     echo '<div class="ad-grid classificamod-featured-grid">';
     while ( $q->have_posts() ) {

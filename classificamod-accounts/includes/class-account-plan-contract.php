@@ -144,6 +144,63 @@ final class ClassificaMod_Accounts_Plan_Contract {
             && in_array( $feature, $entitlement['benefits']['features'], true );
     }
 
+    public static function activate_free_plan( $user_id, $plan_id ) {
+        $plan = self::get_plan( $plan_id );
+        if ( ! get_user_by( 'id', absint( $user_id ) ) || ! $plan || ! $plan['catalog_valid'] || (int) $plan['duration_days'] < 1 || '0.00' !== $plan['price'] ) {
+            return new WP_Error( 'invalid_free_plan', __( 'A published, valid free plan is required.', 'classificamod-accounts' ) );
+        }
+        $current = self::get_entitlement( $user_id );
+        if ( $current['active'] && (int) $current['plan_id'] === (int) $plan['id'] ) { return true; }
+        return self::store_entitlement( absint( $user_id ), $plan, 'not_required', '' );
+    }
+
+    public static function activate_paid_plan( $user_id, $plan_id, $payment_reference ) {
+        $plan = self::get_plan( $plan_id );
+        $payment_reference = sanitize_text_field( (string) $payment_reference );
+        if ( ! get_user_by( 'id', absint( $user_id ) ) || ! $plan || ! $plan['catalog_valid'] || (int) $plan['duration_days'] < 1 || null === $plan['price'] || (float) $plan['price'] <= 0 || '' === $payment_reference ) {
+            return new WP_Error( 'invalid_paid_plan', __( 'A published paid plan and confirmed payment reference are required.', 'classificamod-accounts' ) );
+        }
+        if ( $payment_reference === get_user_meta( absint( $user_id ), self::ENTITLEMENT_META_PREFIX . 'payment_reference', true ) ) {
+            $current = self::get_entitlement( $user_id );
+            return $current['active'] && (int) $current['plan_id'] === (int) $plan['id'];
+        }
+        return self::store_entitlement( absint( $user_id ), $plan, 'confirmed', $payment_reference );
+    }
+
+    public static function deactivate_entitlement( $user_id, $status = 'cancelled' ) {
+        $user_id = absint( $user_id );
+        if ( ! $user_id || ! get_user_by( 'id', $user_id ) || ! in_array( $status, array( 'cancelled', 'inactive' ), true ) ) {
+            return new WP_Error( 'invalid_entitlement', __( 'The account or entitlement status is invalid.', 'classificamod-accounts' ) );
+        }
+        update_user_meta( $user_id, self::ENTITLEMENT_META_PREFIX . 'status', $status );
+        return $status === get_user_meta( $user_id, self::ENTITLEMENT_META_PREFIX . 'status', true );
+    }
+
+    public static function deactivate_paid_entitlement( $user_id, $payment_reference ) {
+        $user_id = absint( $user_id );
+        $payment_reference = sanitize_text_field( (string) $payment_reference );
+        if ( ! $user_id || '' === $payment_reference || $payment_reference !== get_user_meta( $user_id, self::ENTITLEMENT_META_PREFIX . 'payment_reference', true ) ) {
+            return false;
+        }
+        return self::deactivate_entitlement( $user_id, 'cancelled' );
+    }
+
+    private static function store_entitlement( $user_id, $plan, $payment_status, $payment_reference ) {
+        $now = current_time( 'timestamp', true );
+        $starts_at = gmdate( 'Y-m-d H:i:s', $now );
+        $ends_at = gmdate( 'Y-m-d H:i:s', $now + ( (int) $plan['duration_days'] * DAY_IN_SECONDS ) );
+        update_user_meta( $user_id, self::ENTITLEMENT_META_PREFIX . 'status', 'pending' );
+        update_user_meta( $user_id, self::ENTITLEMENT_META_PREFIX . 'plan_id', (int) $plan['id'] );
+        update_user_meta( $user_id, self::ENTITLEMENT_META_PREFIX . 'payment_status', $payment_status );
+        update_user_meta( $user_id, self::ENTITLEMENT_META_PREFIX . 'starts_at', $starts_at );
+        update_user_meta( $user_id, self::ENTITLEMENT_META_PREFIX . 'ends_at', $ends_at );
+        update_user_meta( $user_id, self::ENTITLEMENT_META_PREFIX . 'payment_reference', $payment_reference );
+        update_user_meta( $user_id, 'cm_account_plan', (int) $plan['id'] );
+        update_user_meta( $user_id, self::ENTITLEMENT_META_PREFIX . 'status', 'active' );
+        $entitlement = self::get_entitlement( $user_id );
+        return $entitlement['active'] && (int) $entitlement['plan_id'] === (int) $plan['id'];
+    }
+
     private static function normalize_plan( $post ) {
         if ( ! is_object( $post ) || empty( $post->ID ) || 'account_plan' !== $post->post_type ) {
             return null;

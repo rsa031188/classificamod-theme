@@ -25,15 +25,18 @@ test('anonymous visitors cannot publish through frontend or REST operations', ()
 
   const form = shortcodes.slice(formStart, saveStart);
   const save = shortcodes.slice(saveStart, attachStart);
+  const limitHelperStart = rest.indexOf('function classificamod_core_create_listing_with_limit(');
+  const limitHelper = rest.slice(limitHelperStart, rest.indexOf('class ClassificaMod_REST'));
   const loginGuard = /if\s*\(\s*!\s*is_user_logged_in\s*\(\s*\)\s*\)/;
   assert.match(form, loginGuard);
   assert.ok(form.indexOf('is_user_logged_in') < form.indexOf('$this->save_frontend_listing()'));
   assert.match(save, loginGuard);
-  assert.ok(save.indexOf('is_user_logged_in') < save.indexOf('wp_insert_post'));
+  assert.ok(save.indexOf('is_user_logged_in') < save.indexOf('classificamod_core_create_listing_with_limit'));
+  assert.match(limitHelper, /wp_insert_post/);
 
   assert.match(
     rest,
-    /WP_REST_Server::CREATABLE[\s\S]*?['"]permission_callback['"]\s*=>\s*function\s*\(\s*\)\s*\{\s*return\s+current_user_can\s*\(\s*['"]publish_posts['"]\s*\)\s*;\s*\}/
+    /WP_REST_Server::CREATABLE[\s\S]*?['"]permission_callback['"]\s*=>\s*function\s*\(\s*\)\s*\{\s*return\s+is_user_logged_in\s*\(\s*\)\s*;\s*\}/
   );
 });
 

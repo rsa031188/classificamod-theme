@@ -15,6 +15,9 @@ O filtro `classificamod_reviews_eligible` pode reforçar essa elegibilidade por 
 - criação pendente de moderação;
 - denúncia cria registro próprio por usuário; o mesmo usuário não duplica denúncia e a avaliação não muda status automaticamente;
 - média pública usa somente avaliações `approved`;
-- paginação por vendedor.
+- paginação por vendedor;
+- shortcode `[cm_reviews]` oferece avaliação elegível no anúncio, lista aprovações públicas e permite denunciar avaliações de terceiros;
+- painel administrativo permite analisar texto/denúncias e aprovar, rejeitar ou marcar avaliações reportadas;
+- filtro `classificamod_reviews_summary` fornece média real para a integração de avaliações do tema.
 
 Endpoints REST em `/wp-json/classificamod-reviews/v1/`.

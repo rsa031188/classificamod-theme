@@ -23,8 +23,8 @@ require_once CLASSIFICAMOD_ACCOUNTS_DIR . 'includes/class-account-admin.php';
 require_once CLASSIFICAMOD_ACCOUNTS_DIR . 'includes/class-account-premium.php';
 register_activation_hook( __FILE__, array( 'ClassificaMod_Accounts_Plugin', 'activate' ) );
 final class ClassificaMod_Accounts_Plugin {
-    public static function boot(){new ClassificaMod_Account_Meta();new ClassificaMod_Account_Plans();new ClassificaMod_Account_Forms();new ClassificaMod_Account_Admin();new ClassificaMod_Account_Premium();}
+    public static function boot(){self::roles();new ClassificaMod_Account_Meta();new ClassificaMod_Account_Plans();new ClassificaMod_Account_Forms();new ClassificaMod_Account_Admin();new ClassificaMod_Account_Premium();}
     public static function activate(){self::boot();self::roles();flush_rewrite_rules();}
-    public static function roles(){add_role('cm_vendor',__('Vendedor','classificamod-accounts'),array('read'=>true,'upload_files'=>true));add_role('cm_premium_vendor',__('Vendedor premium','classificamod-accounts'),array('read'=>true,'upload_files'=>true));$admin=get_role('administrator');if($admin){foreach(array('manage_classificamod_accounts','manage_account_plans','edit_account_plans','publish_account_plans','delete_account_plans') as $cap)$admin->add_cap($cap);}}
+    public static function roles(){add_role('cm_vendor',__('Vendedor','classificamod-accounts'),array('read'=>true,'upload_files'=>true,'edit_listings'=>true,'edit_published_listings'=>true));add_role('cm_premium_vendor',__('Vendedor premium','classificamod-accounts'),array('read'=>true,'upload_files'=>true,'edit_listings'=>true,'edit_published_listings'=>true));foreach(array('cm_vendor','cm_premium_vendor') as $role_name){$role=get_role($role_name);if($role){$role->add_cap('edit_listings');$role->add_cap('edit_published_listings');}}$admin=get_role('administrator');if($admin){foreach(array('manage_classificamod_accounts','manage_account_plans','edit_account_plans','publish_account_plans','delete_account_plans') as $cap)$admin->add_cap($cap);}}
 }
 add_action('plugins_loaded',array('ClassificaMod_Accounts_Plugin','boot'),30);

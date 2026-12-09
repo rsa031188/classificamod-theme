@@ -16,14 +16,15 @@ Versão atual: **1.1.0**.
 - CPTs complementares `listing_plan` e `listing_review`.
 - Taxonomias de categoria, tipo, condição, localização, marca e características.
 - Metadados de preço, localização, contato, validade, destaque, visualizações, favoritos e UUID.
-- Contas frontend com cadastro, login, logout, perfil editável e área do usuário.
+- Compatibilidade de cadastro, login, perfil e área do usuário; quando Accounts está ativo, ele é o proprietário dos fluxos de conta e o Core mantém apenas o fallback para instalações sem Accounts.
 - Taxonomia de estados com os 26 estados brasileiros e o Distrito Federal cadastrados automaticamente.
 - Papel Administrador com acesso irrestrito ao núcleo: anúncios, planos, avaliações, campos, taxonomias, dashboard, REST autorizado e configurações.
 - Dashboard administrativo com contagens reais.
 - Campos dinâmicos persistidos em `classificamod_dynamic_fields` e metabox nos anúncios.
 - Colunas administrativas para preço, status e visualizações.
 - Shortcodes `[listing_grid]`, `[listing_latest]`, `[listing_featured]`, `[listing_search]`, `[listing_submit_form]`, `[listing_favorites]`, `[listing_register]`, `[listing_login]` e `[listing_account]`.
-- Endpoints REST: `GET /wp-json/classificamod/v1/listings`, `GET /wp-json/classificamod/v1/listings/{id}` e `POST /wp-json/classificamod/v1/listings`.
+- Endpoints REST: `GET|POST /wp-json/classificamod/v1/listings` e `GET|PUT|PATCH /wp-json/classificamod/v1/listings/{id}`. Criação exige login e fica pendente; edição exige que o autor autenticado tenha capacidade de editar o anúncio e também volta à moderação.
+- Favoritos persistentes por usuário em `[listing_favorites]`; a ação de favoritar exige login e nonce. `[classificamod_favorites]` no tema usa a mesma operação do Core.
 - Dados não são removidos ao desativar o plugin.
 
 ## Arquitetura
@@ -50,7 +51,7 @@ Entradas são sanitizadas, saídas escapadas, publicação frontend usa nonce e 
 
 Anúncios `listing` com status `publish` podem ser vistos por visitantes nas páginas individuais e no arquivo público do CPT; suas URLs permanecem acessíveis para indexação. Itens `private`, `pending` e demais status não públicos continuam sujeitos às regras de visibilidade e capacidade do WordPress.
 
-A leitura pública não libera operações de escrita: o formulário de publicação exige usuário conectado, o endpoint REST de criação exige a capacidade `publish_posts` e a edição continua sujeita às capacidades próprias do CPT. Contas, favoritos e contato não foram alterados. O modelo legado `ad` permanece disponível para compatibilidade; esta etapa não migra nem remove esse modelo.
+A leitura pública não libera operações de escrita: publicação e favoritos exigem usuário conectado e nonce/formulário ou autenticação REST; a edição REST exige propriedade e a capacidade `edit_post`. Apenas anúncios publicados são retornados nas leituras públicas. A resposta REST de um anúncio não publica metadados internos de moderação. O modelo legado `ad` permanece disponível para compatibilidade; esta etapa não migra nem remove esse modelo.
 
 ## Permissões do Administrador
 

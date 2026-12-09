@@ -60,6 +60,8 @@ Esta entrega é uma base funcional extensível. Pagamentos e integrações de te
 
 ## Fluxos de usuário implementados
 
-Com o ClassificaMod Core e o ClassificaMod Accounts ativos, o usuário consegue criar conta, entrar, editar o perfil e acompanhar os próprios anúncios. A página **Publicar anúncio** agora aceita título, categoria, condição, descrição, preço, negociação, cidade, estado, telefone, WhatsApp e até oito fotos; a primeira foto vira a capa e as demais aparecem na galeria.
+Com o ClassificaMod Core e o ClassificaMod Accounts ativos, o usuário consegue criar conta, entrar, editar o perfil e acompanhar/editar os próprios anúncios. Alterações em anúncios publicados voltam para moderação. A página **Publicar anúncio** aceita título, categoria, condição, descrição, preço, negociação, cidade, estado, telefone, WhatsApp e até cinco fotos; a primeira foto vira a capa e as demais aparecem na galeria. `[listing_favorites]` persiste favoritos por usuário.
 
-A busca usa o CPT `listing` e aceita texto, categoria, condição, estado, faixa de preço e ordenação por preço. O endpoint `GET /wp-json/classificamod/v1/listings` aceita os mesmos filtros com os parâmetros `search`, `category`, `condition`, `state`, `min_price`, `max_price` e `sort=price_asc|price_desc`.
+A busca usa o CPT `listing` e aceita texto, categoria, condição, estado, faixa de preço e ordenação por preço. Com Search ativo, `[listing_search]` apresenta formulário com filtros e paginação; a REST API do Search consulta somente anúncios publicados. Na página individual do Core, o tema inclui os shortcodes do Messaging e Reviews quando os plugins estiverem instalados; estrelas e campanhas destacadas vêm de dados persistidos dos respectivos plugins.
+
+Shortcodes complementares: `[cm_payment_checkout]` e `[cm_payment_history]` (Payments), `[cm_boost_campaigns]` (Boost), `[cm_messaging]` (Messaging), `[cm_analytics]` (Analytics), `[cm_verification]` (Verification), `[cm_search]` (Search) e `[cm_reviews]` (Reviews). Verifique os READMEs dos plugins para permissões e limites. Configurar segredos não habilita um gateway; envio de documentos de identidade não está implementado.
