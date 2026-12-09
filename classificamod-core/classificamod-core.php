@@ -16,8 +16,6 @@ define( 'CLASSIFICAMOD_CORE_FILE', __FILE__ );
 define( 'CLASSIFICAMOD_CORE_DIR', plugin_dir_path( __FILE__ ) );
 function classificamod_core_enqueue_styles() { wp_enqueue_style( 'classificamod-core-forms', plugins_url( 'assets/css/forms.css', __FILE__ ), array(), CLASSIFICAMOD_CORE_VERSION ); }
 add_action( 'wp_enqueue_scripts', 'classificamod_core_enqueue_styles', 20 );
-function classificamod_core_require_listing_login() { if ( is_singular( 'listing' ) && ! is_user_logged_in() ) { wp_safe_redirect( home_url( '/entrar/' ) ); exit; } }
-add_action( 'template_redirect', 'classificamod_core_require_listing_login' );
 require_once CLASSIFICAMOD_CORE_DIR . 'includes/class-listing-post-type.php';
 require_once CLASSIFICAMOD_CORE_DIR . 'includes/class-listing-taxonomies.php';
 require_once CLASSIFICAMOD_CORE_DIR . 'includes/class-listing-meta.php';
