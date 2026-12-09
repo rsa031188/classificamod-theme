@@ -10,7 +10,7 @@
 if ( ! defined( 'ABSPATH' ) ) { exit; } if ( defined( 'CLASSIFICAMOD_SEARCH_BOOTSTRAPPED' ) ) { return; }
 define( 'CLASSIFICAMOD_SEARCH_BOOTSTRAPPED', true ); define( 'CLASSIFICAMOD_SEARCH_VERSION', '1.0.0' );
 final class ClassificaMod_Search {
-	public function __construct(){add_action('rest_api_init',array($this,'routes'));register_activation_hook(__FILE__,array(__CLASS__,'activate'));register_deactivation_hook(__FILE__,array(__CLASS__,'deactivate')); }
+	public function __construct(){add_action('rest_api_init',array($this,'routes')); }
 	public static function activate(){flush_rewrite_rules();} public static function deactivate(){flush_rewrite_rules();}
 	public function routes(){register_rest_route('classificamod-search/v1','/listings',array('methods'=>'GET','permission_callback'=>'__return_true','callback'=>array($this,'search')));}
 	public function search($request){
@@ -30,4 +30,6 @@ final class ClassificaMod_Search {
 		return rest_ensure_response(array('items'=>$items,'total'=>(int)$query->found_posts,'pages'=>(int)$query->max_num_pages));
 	}
 }
+register_activation_hook( __FILE__, array( 'ClassificaMod_Search', 'activate' ) );
+register_deactivation_hook( __FILE__, array( 'ClassificaMod_Search', 'deactivate' ) );
 new ClassificaMod_Search();

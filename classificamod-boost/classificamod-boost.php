@@ -14,8 +14,6 @@ final class ClassificaMod_Boost {
 	public function __construct() {
 		add_action( 'rest_api_init', array( $this, 'routes' ) );
 		add_filter( 'the_title', array( $this, 'label_title' ), 20, 2 );
-		register_activation_hook( __FILE__, array( __CLASS__, 'activate' ) );
-		register_deactivation_hook( __FILE__, array( __CLASS__, 'deactivate' ) );
 	}
 	public static function activate() {
 		global $wpdb; require_once ABSPATH . 'wp-admin/includes/upgrade.php';
@@ -25,6 +23,7 @@ final class ClassificaMod_Boost {
 			user_id bigint(20) unsigned NOT NULL,
 			listing_id bigint(20) unsigned NOT NULL,
 			status varchar(20) NOT NULL DEFAULT 'pending',
+			payment_reference varchar(191) NOT NULL DEFAULT '',
 			starts_at datetime NOT NULL,
 			ends_at datetime NOT NULL,
 			created_at datetime NOT NULL,
@@ -47,28 +46,29 @@ final class ClassificaMod_Boost {
 	private function entitlement_allows() {
 		if ( ! class_exists( 'ClassificaMod_Accounts_Plan_Contract' ) ) return false;
 		$entitlement = ClassificaMod_Accounts_Plan_Contract::get_entitlement( get_current_user_id() );
-		return ! empty( $entitlement['active'] ) && ( ! empty( $entitlement['paid_active'] ) || in_array( 'boost', (array) ( $entitlement['benefits']['features'] ?? array() ), true ) );
+		return ! empty( $entitlement['active'] ) && in_array( 'boost', (array) ( $entitlement['benefits']['features'] ?? array() ), true );
 	}
-	private function payment_confirmed( $listing_id ) {
+	private function payment_confirmed( $listing_id, $reference ) {
 		/**
 		 * Optional integration contract. It must return true only for a server-confirmed payment.
 		 */
-		return (bool) apply_filters( 'classificamod_payments_is_confirmed', false, get_current_user_id(), absint( $listing_id ) );
+		return '' !== $reference && (bool) apply_filters( 'classificamod_payments_is_confirmed', false, get_current_user_id(), absint( $listing_id ), sanitize_text_field( $reference ) );
 	}
 	public function create( $request ) {
 		$listing_id = absint( $request->get_param( 'listing_id' ) );
+		$payment_reference = sanitize_text_field( (string) $request->get_param( 'payment_reference' ) );
 		$listing = get_post( $listing_id );
 		$days = absint( $request->get_param( 'days' ) );
 		if ( ! $listing || 'listing' !== $listing->post_type || 'publish' !== $listing->post_status || (int) $listing->post_author !== get_current_user_id() ) {
 			return new WP_Error( 'invalid_listing', 'Only a published listing owned by the current user can be boosted.', array( 'status' => 403 ) );
 		}
 		if ( $days < 1 || $days > 90 ) return new WP_Error( 'invalid_duration', 'Duration must be between 1 and 90 days.', array( 'status' => 400 ) );
-		if ( ! $this->entitlement_allows() && ! $this->payment_confirmed( $listing_id ) ) {
-			return new WP_Error( 'boost_not_confirmed', 'Boost requires a confirmed payment or active entitlement.', array( 'status' => 403 ) );
+		if ( ! $this->entitlement_allows() && ! $this->payment_confirmed( $listing_id, $payment_reference ) ) {
+			return new WP_Error( 'boost_not_confirmed', 'Boost requires the boost feature entitlement or a confirmed payment linked to this listing.', array( 'status' => 403 ) );
 		}
 		global $wpdb; $table = $wpdb->prefix . 'cm_boost_campaigns';
 		$now = current_time( 'mysql', true ); $ends = gmdate( 'Y-m-d H:i:s', time() + ( $days * DAY_IN_SECONDS ) );
-		$ok = $wpdb->insert( $table, array( 'user_id' => get_current_user_id(), 'listing_id' => $listing_id, 'status' => 'active', 'starts_at' => $now, 'ends_at' => $ends, 'created_at' => $now ), array( '%d','%d','%s','%s','%s','%s' ) );
+		$ok = $wpdb->insert( $table, array( 'user_id' => get_current_user_id(), 'listing_id' => $listing_id, 'status' => 'active', 'payment_reference' => $payment_reference, 'starts_at' => $now, 'ends_at' => $ends, 'created_at' => $now ), array( '%d','%d','%s','%s','%s','%s','%s' ) );
 		if ( false === $ok ) return new WP_Error( 'boost_write_failed', 'Campaign could not be created.', array( 'status' => 500 ) );
 		update_post_meta( $listing_id, '_cm_boost_sponsored', 1 ); update_post_meta( $listing_id, '_cm_boost_sponsored_until', $ends );
 		return rest_ensure_response( array( 'id' => (int) $wpdb->insert_id, 'status' => 'active', 'ends_at' => $ends ) );
@@ -85,4 +85,6 @@ final class ClassificaMod_Boost {
 		return $title;
 	}
 }
+register_activation_hook( __FILE__, array( 'ClassificaMod_Boost', 'activate' ) );
+register_deactivation_hook( __FILE__, array( 'ClassificaMod_Boost', 'deactivate' ) );
 new ClassificaMod_Boost();

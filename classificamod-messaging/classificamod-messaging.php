@@ -10,7 +10,7 @@
 if ( ! defined( 'ABSPATH' ) ) { exit; }
 if ( defined( 'CLASSIFICAMOD_MESSAGING_BOOTSTRAPPED' ) ) { return; } define( 'CLASSIFICAMOD_MESSAGING_BOOTSTRAPPED', true ); define( 'CLASSIFICAMOD_MESSAGING_VERSION', '1.0.0' );
 final class ClassificaMod_Messaging {
-	public function __construct(){ add_action('rest_api_init',array($this,'routes')); register_activation_hook(__FILE__,array(__CLASS__,'activate')); register_deactivation_hook(__FILE__,array(__CLASS__,'deactivate')); }
+	public function __construct(){ add_action('rest_api_init',array($this,'routes')); }
 	public static function activate(){
 		global $wpdb; require_once ABSPATH.'wp-admin/includes/upgrade.php';
 		dbDelta("CREATE TABLE {$wpdb->prefix}cm_conversations (
@@ -30,13 +30,34 @@ final class ClassificaMod_Messaging {
 		return $conversation && in_array((int)$user,array((int)$conversation->buyer_id,(int)$conversation->seller_id),true);
 	}
 	public function routes(){
-		register_rest_route('classificamod-messaging/v1','/conversations',array(
-			'methods'=>'POST','permission_callback'=>function(){return is_user_logged_in();},'callback'=>array($this,'open')));
-		register_rest_route('classificamod-messaging/v1','/conversations/(?P<id>\d+)/messages',array(
+		register_rest_route('classificamod-messaging/v1','/conversations', array(
+			array(
+				'methods' => 'GET',
+				'permission_callback' => function(){ return is_user_logged_in(); },
+				'callback' => array($this,'inbox'),
+			),
+			array(
+				'methods' => 'POST',
+				'permission_callback' => function(){ return is_user_logged_in(); },
+				'callback' => array($this,'open'),
+			),
+		));
+		register_rest_route('classificamod-messaging/v1','/conversations/(?P<id>\d+)/messages', array(
 			array('methods'=>'GET','permission_callback'=>function(){return is_user_logged_in();},'callback'=>array($this,'poll')),
-			array('methods'=>'POST','permission_callback'=>function(){return is_user_logged_in();},'callback'=>array($this,'send'))));
-		register_rest_route('classificamod-messaging/v1','/conversations/(?P<id>\d+)/read',array(
-			'methods'=>'POST','permission_callback'=>function(){return is_user_logged_in();},'callback'=>array($this,'mark_read')));
+			array('methods'=>'POST','permission_callback'=>function(){return is_user_logged_in();},'callback'=>array($this,'send')),
+		));
+		register_rest_route('classificamod-messaging/v1','/conversations/(?P<id>\d+)/read', array(
+			'methods'=>'POST',
+			'permission_callback'=>function(){return is_user_logged_in();},
+			'callback'=>array($this,'mark_read'),
+		));
+	}
+	public function inbox($request){
+		$user=get_current_user_id();global $wpdb;$ct=$wpdb->prefix.'cm_conversations';
+		$rows=$wpdb->get_results($wpdb->prepare("SELECT id,listing_id,buyer_id,seller_id,status,created_at,updated_at FROM $ct WHERE buyer_id=%d OR seller_id=%d ORDER BY updated_at DESC LIMIT 100",$user,$user));
+		$data=array();
+		foreach($rows as $row){$data[]=array('id'=>(int)$row->id,'listing_id'=>(int)$row->listing_id,'listing_status'=>get_post_status($row->listing_id),'listing_title'=>get_the_title($row->listing_id),'role'=>(int)$row->buyer_id===$user?'buyer':'seller','updated_at'=>$row->updated_at);}
+		return rest_ensure_response(array('items'=>$data));
 	}
 	public function open($request){
 		$listing_id=absint($request->get_param('listing_id')); $listing=get_post($listing_id);
@@ -69,4 +90,6 @@ final class ClassificaMod_Messaging {
 		return rest_ensure_response(array('updated'=>(int)$updated));
 	}
 }
+register_activation_hook( __FILE__, array( 'ClassificaMod_Messaging', 'activate' ) );
+register_deactivation_hook( __FILE__, array( 'ClassificaMod_Messaging', 'deactivate' ) );
 new ClassificaMod_Messaging();

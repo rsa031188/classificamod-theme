@@ -3,17 +3,17 @@
 Avaliações persistentes de vendedores vinculadas a anúncios publicados.
 
 ## Contratos externos
-O plugin não assume elegibilidade ou compra verificada:
-- `classificamod_reviews_eligible` deve retornar `true` apenas por evidência server-side;
-- `classificamod_reviews_verified_purchase` deve retornar `true` apenas por transação concluída do domínio Payments.
+Elegibilidade padrão real:
+- existe conversa do Messaging vinculada ao listing;
+- comprador e vendedor enviaram mensagens nessa conversa.
 
-Sem os contratos externos ou evidência real, a avaliação é negada e o campo não recebe selo de compra verificada.
+O filtro `classificamod_reviews_eligible` pode reforçar essa elegibilidade por evidência server-side adicional. `classificamod_reviews_verified_purchase` só deve retornar `true` por transação concluída no Payments; sem evidência, não recebe selo.
 
 ## Funcional
 - nota inteira de 1 a 5;
 - deduplicação por anúncio e comprador;
 - criação pendente de moderação;
-- denúncia muda para `reported`;
+- denúncia cria registro próprio por usuário; o mesmo usuário não duplica denúncia e a avaliação não muda status automaticamente;
 - média pública usa somente avaliações `approved`;
 - paginação por vendedor.
 

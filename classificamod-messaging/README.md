@@ -4,6 +4,7 @@ Conversas persistentes vinculadas ao CPT `listing` do Core. Cada conversa existe
 
 ## Funcional
 - abertura autenticada por listing publicado;
+- inbox autenticada em `GET /conversations`;
 - leitura e envio exclusivos aos dois participantes;
 - limite de 10 mensagens por minuto por usuário;
 - estados de leitura e polling REST;
@@ -11,4 +12,4 @@ Conversas persistentes vinculadas ao CPT `listing` do Core. Cada conversa existe
 
 Endpoints: `POST /conversations`, `GET|POST /conversations/{id}/messages`, `POST /conversations/{id}/read`.
 
-O WordPress REST nonce padrão é exigido pelo mecanismo de autenticação instalado no site. Não há websocket; os clientes devem fazer polling. Conteúdo privado não é publicado em endpoints públicos. Desativação não remove dados.
+O WordPress REST nonce padrão é obrigatório para requisições cookie-auth de navegador (`X-WP-Nonce`) e a autenticação Application Password usa o fluxo próprio. Não há websocket; os clientes devem fazer polling. Conteúdo privado não é publicado em endpoints públicos. Desativação não remove dados.
