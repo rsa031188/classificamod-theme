@@ -17,5 +17,22 @@ function classificamod_query_ads($args=array()){
 }
 function classificamod_register_meta(){foreach(array('_ad_price','_ad_condition','_ad_location_state','_ad_location_city','_ad_contact_phone','_ad_contact_whatsapp','_ad_gallery','_ad_expires_at','_ad_status','_ad_featured','_ad_views') as $key){register_post_meta('ad',$key,array('show_in_rest'=>true,'single'=>true,'auth_callback'=>function(){return current_user_can('edit_posts');},'sanitize_callback'=>'sanitize_text_field'));}}
 add_action('init','classificamod_register_meta');
-function classificamod_apply_listing_filters($query){if(is_admin()||!$query->is_main_query()||!($query->is_post_type_archive('listing')||$query->is_search()))return;if($query->is_search()&&isset($_GET['post_type'])&&'listing'!==sanitize_key($_GET['post_type']))return;$filters=classificamod_query_ads(array('posts_per_page'=>get_option('posts_per_page',12),'paged'=>max(1,get_query_var('paged'))));$query->set('post_type',classificamod_listing_post_type());$query->set('post_status','publish');foreach(array('tax_query','meta_query','meta_key','orderby','order') as $key){if(isset($filters->query_vars[$key]))$query->set($key,$filters->query_vars[$key]);}}
+function classificamod_apply_listing_filters($query){
+    if(is_admin()||!$query->is_main_query()||!($query->is_post_type_archive('listing')||$query->is_post_type_archive('ad')||$query->is_search()))return;
+    $public_post_type=classificamod_listing_post_type();
+    if($query->is_search()&&isset($_GET['post_type'])){
+        $requested_post_type=sanitize_key(wp_unslash($_GET['post_type']));
+        if(!in_array($requested_post_type,array('listing','ad'),true))return;
+        if('ad'=== $requested_post_type && post_type_exists('ad'))$public_post_type='ad';
+    }
+    if($query->is_post_type_archive('ad')&&post_type_exists('ad'))$public_post_type='ad';
+    $filters=classificamod_query_ads(array('posts_per_page'=>get_option('posts_per_page',12),'paged'=>max(1,get_query_var('paged'))));
+    $query->set('post_type',$public_post_type);
+    $query->set('post_status','publish');
+    $query->set('posts_per_page',$filters->query_vars['posts_per_page']);
+    if(isset($filters->query_vars['s']))$query->set('s',$filters->query_vars['s']);
+    foreach(array('tax_query','meta_query','meta_key','orderby','order','paged') as $key){
+        if(isset($filters->query_vars[$key]))$query->set($key,$filters->query_vars[$key]);
+    }
+}
 add_action('pre_get_posts','classificamod_apply_listing_filters');
