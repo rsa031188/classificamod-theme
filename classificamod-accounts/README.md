@@ -25,11 +25,26 @@ O plugin também assume os aliases `[listing_register]`, `[listing_login]` e `[l
 
 ## CPT e taxonomia
 
-O plugin registra o CPT `account_plan` para planos de conta e a taxonomia `account_plan_type` para organizar planos gratuitos, profissionais, empresariais e premium. Metadados dos planos incluem preço, duração, limite de anúncios, limite de imagens, destaques e recursos.
+O CPT `account_plan` é o catálogo comercial canônico proposto por esta arquitetura. O Core e o tema legado também possuem CPTs de plano (`listing_plan` e `plan`); eles não são removidos nem migrados por Accounts. Módulos de pagamento devem referenciar os IDs de `account_plan`, sem criar um segundo catálogo. Esta escolha exige compatibilidade explícita antes de integrar planos existentes.
 
-## Recursos premium
+### API pública do catálogo e benefícios
 
-O plugin registra os papéis `cm_vendor` e `cm_premium_vendor`, além dos metadados `cm_account_plan` e `cm_premium_expires_at`. Use `classificamod_account_is_premium($user_id)` ou `ClassificaMod_Account_Premium::has('nome_do_recurso', $user_id)` para proteger recursos. O filtro `classificamod_premium_feature_{feature}` permite autorização adicional por módulo.
+`ClassificaMod_Accounts_Plan_Contract` é o contrato PHP público, carregado pelo bootstrap do plugin:
+
+- `ClassificaMod_Accounts_Plan_Contract::get_catalog()` retorna uma lista de planos publicados.
+- `ClassificaMod_Accounts_Plan_Contract::get_plan($plan_id)` retorna um plano publicado ou `null`.
+- `ClassificaMod_Accounts_Plan_Contract::get_entitlement($user_id)` resolve o estado e benefícios da conta.
+- `ClassificaMod_Accounts_Plan_Contract::has_feature($feature, $user_id = 0)` verifica uma feature de um entitlement ativo.
+
+Cada plano normalizado contém `id`, `slug`, `name`, `status`, `published`, `catalog_valid`, `price`, `currency`, `duration_days`, `limits` (`listings`, `featured`, `images`) e `features`. `catalog_valid` só é verdadeiro quando preço, duração, os três limites e os dados de features são válidos; planos publicados incompletos continuam visíveis no catálogo, mas não ativam benefícios. Preço válido é devolvido como string decimal de duas casas; dados incompletos ou inválidos resultam em `null`, nunca num preço ou limite presumido. O CPT não define moeda, portanto `currency` é `null`. Limites são inteiros não negativos ou `null`. `_cm_plan_features` aceita nomes delimitados por vírgula ou ponto e vírgula; a API devolve uma lista de chaves sanitizadas ou `null` para dados malformados.
+
+O entitlement contém `status`, `stored_status`, `active`, `is_paid_plan`, `paid_active`, `payment_status`, `starts_at`, `ends_at`, `period_valid`, `plan`, `benefits` e `reason`. `status` é `active`, `pending`, `expired`, `cancelled`, `inactive` ou `legacy_unverified`; `payment_status` é `confirmed`, `not_required` ou `unconfirmed`. `benefits` só é preenchido quando o entitlement está ativo; `active` exige plano publicado, estado explicitamente `active` e período válido explicitamente informado (`starts_at`/`ends_at`). Datas aceitam `Y-m-d H:i:s` no fuso WordPress ou ISO 8601 com fuso. Planos gratuitos com preço explícito zero podem conceder benefícios durante o período explícito sem pagamento. Um plano de preço positivo requer `cm_account_entitlement_payment_status=confirmed`; preço ausente/inválido nunca é considerado gratuito, e catálogo ou duração não ativam entitlement. `paid_active` é a condição apropriada para verificar acesso Premium.
+
+O contrato lê os metadados de usuário `cm_account_entitlement_plan_id`, `cm_account_entitlement_status`, `cm_account_entitlement_payment_status`, `cm_account_entitlement_starts_at` e `cm_account_entitlement_ends_at`. Apenas uma integração de confiança que verificou o pagamento deve gravar estado `active`, pagamento `confirmed` e período; Accounts não confirma nem processa pagamentos.
+
+### Compatibilidade Premium e migração
+
+Os metadados legados `cm_account_plan` e `cm_premium_expires_at`, o filtro `classificamod_account_is_premium`, a função `classificamod_account_is_premium($user_id)`, `ClassificaMod_Account_Premium::has('nome_do_recurso', $user_id)` e o filtro `classificamod_premium_feature_{feature}` permanecem disponíveis. `cm_account_plan` pode ser usado como referência de plano legada quando não existe `cm_account_entitlement_plan_id`, mas por si só não demonstra pagamento, estado ativo ou período. `cm_premium_expires_at` não é convertido em período confirmado. Registos antigos sem estado e período explícitos são devolvidos como `legacy_unverified`/inativos e não recebem benefícios pelo contrato; migre-os apenas após verificar a origem do benefício e, para planos pagos, o pagamento. O checker Premium legado agora retorna verdadeiro somente para `paid_active`.
 
 ## Compatibilidade
 

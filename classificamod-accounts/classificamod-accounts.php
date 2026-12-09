@@ -17,6 +17,7 @@ function classificamod_accounts_enqueue_styles() { wp_enqueue_style( 'classifica
 add_action( 'wp_enqueue_scripts', 'classificamod_accounts_enqueue_styles', 21 );
 require_once CLASSIFICAMOD_ACCOUNTS_DIR . 'includes/class-account-meta.php';
 require_once CLASSIFICAMOD_ACCOUNTS_DIR . 'includes/class-account-plans.php';
+require_once CLASSIFICAMOD_ACCOUNTS_DIR . 'includes/class-account-plan-contract.php';
 require_once CLASSIFICAMOD_ACCOUNTS_DIR . 'includes/class-account-forms.php';
 require_once CLASSIFICAMOD_ACCOUNTS_DIR . 'includes/class-account-admin.php';
 require_once CLASSIFICAMOD_ACCOUNTS_DIR . 'includes/class-account-premium.php';
