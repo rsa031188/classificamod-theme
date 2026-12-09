@@ -36,3 +36,16 @@ test('anonymous visitors cannot publish through frontend or REST operations', ()
     /WP_REST_Server::CREATABLE[\s\S]*?['"]permission_callback['"]\s*=>\s*function\s*\(\s*\)\s*\{\s*return\s+current_user_can\s*\(\s*['"]publish_posts['"]\s*\)\s*;\s*\}/
   );
 });
+
+test('public listing search and archive queries remain publish-only', () => {
+  const themeFilters = fs.readFileSync(
+    path.join(__dirname, '..', '..', 'classificamod', 'inc', 'template-functions.php'),
+    'utf8'
+  );
+
+  assert.match(themeFilters, /\$query->set\(\s*'post_status'\s*,\s*'publish'\s*\)/);
+  assert.doesNotMatch(themeFilters, /\$query->set\(\s*'post_status'\s*,\s*'(?:pending|draft|private)'/);
+  assert.match(themeFilters, /\$query->set\(\s*'s'\s*,\s*\$filters->query_vars\['s'\]\s*\)/);
+  assert.match(themeFilters, /\$public_post_type\s*=\s*classificamod_listing_post_type\(\)/);
+  assert.match(themeFilters, /'ad'\s*===\s*\$requested_post_type/);
+});
