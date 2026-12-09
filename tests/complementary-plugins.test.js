@@ -37,3 +37,39 @@ test('private plugins use prepared queries and explicit permission callbacks', (
   assert.match(payments, /hash_hmac/);
   assert.match(payments, /gateway_disabled/);
 });
+
+test('payments derives amount and currency server-side and rejects terminal transitions', () => {
+  const payments = fs.readFileSync(path.join(root, 'classificamod-payments', 'classificamod-payments.php'), 'utf8');
+  assert.match(payments, /ClassificaMod_Accounts_Plan_Contract::get_plan/);
+  assert.match(payments, /gateway_event_id/);
+  assert.match(payments, /payment_mismatch/);
+  assert.match(payments, /terminal_status/);
+  assert.doesNotMatch(payments, /get_param\(\s*['"]amount['"]\s*\)/);
+});
+
+test('boost requires explicit boost feature or confirmed linked payment', () => {
+  const boost = fs.readFileSync(path.join(root, 'classificamod-boost', 'classificamod-boost.php'), 'utf8');
+  assert.match(boost, /in_array\(\s*['"]boost['"]/);
+  assert.match(boost, /classificamod_payments_is_confirmed/);
+  assert.match(boost, /payment_reference/);
+  assert.doesNotMatch(boost, /paid_active/);
+});
+
+test('messaging exposes authenticated inbox and analytics protects collection and reports', () => {
+  const messaging = fs.readFileSync(path.join(root, 'classificamod-messaging', 'classificamod-messaging.php'), 'utf8');
+  const analytics = fs.readFileSync(path.join(root, 'classificamod-analytics', 'classificamod-analytics.php'), 'utf8');
+  assert.match(messaging, /public function inbox/);
+  assert.match(analytics, /rate_limited/);
+  assert.match(analytics, /event_key/);
+  assert.match(analytics, /purge_retention/);
+  assert.match(analytics, /post_author/);
+});
+
+test('verification exposes approved-only badge and reviews require bilateral eligibility plus report dedupe', () => {
+  const verification = fs.readFileSync(path.join(root, 'classificamod-verification', 'classificamod-verification.php'), 'utf8');
+  const reviews = fs.readFileSync(path.join(root, 'classificamod-reviews', 'classificamod-reviews.php'), 'utf8');
+  assert.match(verification, /\/badge\/\(\?P<user_id>/);
+  assert.match(verification, /'approved'\s*===\s*\$row->status/);
+  assert.match(reviews, /bilateral_messaging_eligible/);
+  assert.match(reviews, /UNIQUE KEY review_reporter/);
+});

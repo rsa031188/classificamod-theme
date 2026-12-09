@@ -4,11 +4,12 @@ Coleta eventos não sensíveis (`view`, `favorite`, `contact`, `boost`) para an�
 
 ## Funcional
 - tabela própria com índices por evento, anúncio e data;
-- endpoint público apenas para eventos permitidos;
-- relatório REST restrito a administradores;
+- endpoint autenticado para eventos permitidos, limitado a 60 eventos por usuário por minuto;
+- chave opcional `event_key` para idempotência;
+- relatório REST disponível ao proprietário do anúncio ou administrador;
 - relatório administrativo agregado;
 - não coleta IP bruto, texto privado, cookies ou conteúdo de mensagens;
-- retenção operacional configurada/documentada em 365 dias.
+- limpeza automática diária via cron WordPress após 365 dias.
 
 Endpoints:
 - `POST /wp-json/classificamod-analytics/v1/events`
