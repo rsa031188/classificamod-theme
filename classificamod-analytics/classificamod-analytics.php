@@ -19,8 +19,10 @@ final class ClassificaMod_Analytics {
 		add_action( 'classificamod_analytics_retention', array( __CLASS__, 'purge_retention' ) );
 		add_action( 'wp', array( $this, 'track_listing_view' ) );
 		add_action( 'classificamod_analytics_event', array( $this, 'track_action' ), 10, 3 );
+		add_action( 'wp_enqueue_scripts', array( $this, 'enqueue_styles' ) );
 		add_shortcode( 'cm_analytics', array( $this, 'shortcode' ) );
 	}
+	public function enqueue_styles() { wp_enqueue_style( 'classificamod-analytics', plugins_url( 'assets/css/analytics.css', __FILE__ ), array(), CLASSIFICAMOD_ANALYTICS_VERSION ); }
 
 	public static function activate() {
 		global $wpdb;
@@ -168,7 +170,7 @@ final class ClassificaMod_Analytics {
 			<label><?php esc_html_e( 'Até', 'classificamod-analytics' ); ?><input type="date" name="cm_analytics_to" value="<?php echo esc_attr( $to ); ?>"></label>
 			<button type="submit"><?php esc_html_e( 'Filtrar', 'classificamod-analytics' ); ?></button>
 		</form>
-		<table class="widefat"><thead><tr><th><?php esc_html_e( 'Evento', 'classificamod-analytics' ); ?></th><th><?php esc_html_e( 'Total', 'classificamod-analytics' ); ?></th></tr></thead><tbody>
+		<table class="widefat cm-analytics-table"><thead><tr><th><?php esc_html_e( 'Evento', 'classificamod-analytics' ); ?></th><th><?php esc_html_e( 'Total', 'classificamod-analytics' ); ?></th></tr></thead><tbody>
 		<?php foreach ( (array) $data['items'] as $row ) : ?><tr><td><?php echo esc_html( $row['event'] ); ?></td><td><?php echo esc_html( $row['total'] ); ?></td></tr><?php endforeach; ?>
 		</tbody></table>
 		<?php

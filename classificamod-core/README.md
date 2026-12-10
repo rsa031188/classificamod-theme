@@ -30,7 +30,7 @@ Versão atual: **1.1.0**.
 
 ## Arquitetura
 
-O plugin é responsável por persistência, regras e API. O tema é responsável por HTML, CSS, navegação e experiência visual. Plugins complementares podem usar os CPTs, filtros e REST API sem depender do tema.
+O plugin é responsável por persistência, regras, API e estilos de domínio para cards, detalhes e formulários de anúncios. O tema fornece HTML, shell global, tokens visuais e navegação. O Core mantém estilos de fallback próprios para suas telas de conta quando Accounts não está instalado; plugins complementares podem usar CPTs, filtros e REST API sem depender do tema.
 
 ## Páginas recomendadas
 

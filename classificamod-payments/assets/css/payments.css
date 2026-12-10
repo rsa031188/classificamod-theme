@@ -1,0 +1,22 @@
+.cm-payment-checkout, .cm-payment-checkout * { box-sizing: border-box; }
+.cm-payment-checkout { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1rem; width: 100%; min-width: 0; overflow-wrap: anywhere; }
+.cm-payment-plan {
+  display: grid;
+  align-content: start;
+  gap: .65rem;
+  min-width: 0;
+  padding: 1rem;
+  border: 1px solid var(--cm-border, #e9e3ee);
+  border-radius: var(--cm-radius, 16px);
+  background: var(--cm-surface, #fff);
+  box-shadow: var(--cm-shadow-sm, 0 4px 12px rgba(117, 34, 174, .04));
+  overflow-wrap: anywhere;
+}
+.cm-payment-plan h3, .cm-payment-plan p { min-width: 0; margin: 0; overflow-wrap: anywhere; }
+.cm-payment-plan form { min-width: 0; }
+.cm-payment-plan button { width: 100%; min-height: 48px; background: var(--cm-primary, #7522ae); color: #fff; font-weight: 700; }
+.cm-payment-plan button:focus-visible { outline: 3px solid var(--cm-primary-medium, #a324cf); outline-offset: 2px; }
+.cm-payment-notice { width: 100%; max-width: 900px; padding: .9rem 1rem; border: 1px solid #dcc3e6; border-radius: 12px; background: var(--cm-primary-soft, #fbf5fe); color: var(--cm-primary, #7522ae); overflow-wrap: anywhere; }
+.cm-payment-history { display: block; width: 100%; max-width: 100%; overflow-x: auto; }
+.cm-payment-history th, .cm-payment-history td { white-space: nowrap; }
+@media (min-width: 37.5rem) { .cm-payment-checkout { grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); } .cm-payment-plan { padding: 1.25rem; } }

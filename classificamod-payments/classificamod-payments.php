@@ -19,9 +19,11 @@ final class ClassificaMod_Payments {
 		add_action( 'admin_menu', array( $this, 'admin_menu' ) );
 		add_filter( 'classificamod_payments_is_confirmed', array( $this, 'is_confirmed' ), 10, 4 );
 		add_action( 'init', array( $this, 'handle_checkout' ) );
+		add_action( 'wp_enqueue_scripts', array( $this, 'enqueue_styles' ) );
 		add_shortcode( 'cm_payment_checkout', array( $this, 'checkout' ) );
 		add_shortcode( 'cm_payment_history', array( $this, 'history' ) );
 	}
+	public function enqueue_styles() { wp_enqueue_style( 'classificamod-payments', plugins_url( 'assets/css/payments.css', __FILE__ ), array(), CLASSIFICAMOD_PAYMENTS_VERSION ); }
 	public static function activate() {
 		global $wpdb;
 		require_once ABSPATH . 'wp-admin/includes/upgrade.php';

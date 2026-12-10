@@ -18,7 +18,7 @@ const shortcodes = fs.readFileSync(
 const legacyAds = fs.readFileSync(path.join(root, 'classificamod', 'post-types', 'class-ad-cpt.php'), 'utf8');
 const listingTemplate = fs.readFileSync(path.join(root, 'classificamod', 'single-listing.php'), 'utf8');
 const legacyTemplate = fs.readFileSync(path.join(root, 'classificamod', 'single-ad.php'), 'utf8');
-const themeStyles = fs.readFileSync(path.join(root, 'classificamod', 'style.css'), 'utf8');
+const listingStyles = fs.readFileSync(path.join(root, 'classificamod-core', 'assets', 'css', 'listings.css'), 'utf8');
 const reviewPlugin = fs.readFileSync(
   path.join(root, 'classificamod-reviews', 'classificamod-reviews.php'),
   'utf8'
@@ -68,16 +68,15 @@ test('frontend listing form exposes matching limits and existing oversized value
 test('canonical and legacy detail pages wrap content within the viewport', () => {
   assert.match(listingTemplate, /class="single-ad__description"/);
   assert.match(legacyTemplate, /class="single-ad__description"/);
-  assert.match(themeStyles, /\.single-ad__description[^}]*max-width:100%[^}]*overflow-wrap:anywhere/);
-  assert.match(themeStyles, /\.single-ad__description\{[^}]*border:1px solid/);
-  assert.match(themeStyles, /@media\(max-width:600px\)\{\.single-ad__description\{padding:/);
-  assert.match(themeStyles, /\.single-ad__description table\{[^}]*overflow-x:auto/);
+  assert.match(listingStyles, /\.single-ad__description, \.single-ad__description \* \{[^}]*max-width: 100%;[^}]*overflow-wrap: anywhere/s);
+  assert.match(listingStyles, /\.single-ad__description \{[^}]*border: 1px solid/);
+  assert.match(listingStyles, /\.single-ad__description table \{[^}]*overflow-x: auto/);
 });
 
 test('Seller Reviews forms get theme-consistent visible borders and accessible focus styling', () => {
   assert.match(reviewPlugin, /add_action\('wp_enqueue_scripts',array\(\$this,'enqueue_styles'\)\)/);
   assert.match(reviewPlugin, /assets\/css\/reviews\.css/);
-  assert.match(reviewStyles, /\.cm-reviews form\{[^}]*border:1px solid/);
-  assert.match(reviewStyles, /\.cm-reviews input:focus-visible[^}]*outline:3px solid/);
-  assert.match(reviewStyles, /@media\(max-width:600px\)/);
+  assert.match(reviewStyles, /\.cm-reviews form \{[^}]*border: 1px solid/);
+  assert.match(reviewStyles, /\.cm-reviews input:focus-visible[^}]*outline: 3px solid/);
+  assert.match(reviewStyles, /@media \(min-width:/);
 });

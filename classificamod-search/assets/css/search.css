@@ -1,0 +1,103 @@
+.cm-search-filters, .cm-search-results, .cm-search-result { box-sizing: border-box; min-width: 0; }
+.cm-search-filters {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: .85rem;
+  width: 100%;
+  min-width: 0;
+  margin: 0 0 1.5rem;
+  padding: 1rem;
+  border: 1px solid var(--cm-border, #e9e3ee);
+  border-radius: var(--cm-radius, 16px);
+  background: var(--cm-surface, #fff);
+}
+.cm-search-filters label { display: grid; gap: .4rem; min-width: 0; color: var(--cm-gray-dark, #3a3444); font-size: .88rem; font-weight: 600; overflow-wrap: anywhere; }
+.cm-search-filters input, .cm-search-filters select {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  min-height: 48px;
+  padding: .7rem .8rem;
+  border: 1px solid var(--cm-border, #d8c9df);
+  border-radius: 10px;
+  background: var(--cm-surface, #fff);
+  color: var(--cm-secondary, #1a1723);
+  font: inherit;
+}
+.cm-search-filters input:focus-visible, .cm-search-filters select:focus-visible, .cm-search-filters button:focus-visible {
+  border-color: var(--cm-primary, #7522ae);
+  outline: 3px solid var(--cm-primary-medium, #a324cf);
+  outline-offset: 2px;
+}
+.cm-search-filters button { width: 100%; min-height: 48px; background: var(--cm-primary, #7522ae); color: #fff; font-weight: 700; }
+.filters-sidebar {
+  position: static;
+  min-width: 0;
+  padding: 1rem;
+  border: 1px solid var(--cm-border, #e9e3ee);
+  border-radius: var(--cm-radius, 16px);
+  background: var(--cm-surface, #fff);
+  box-shadow: var(--cm-shadow-sm, 0 4px 12px rgba(117, 34, 174, .04));
+  overflow-wrap: anywhere;
+}
+.filters-sidebar h2, .filters-sidebar h3 { margin: 0 0 1.25rem; color: var(--cm-secondary, #1a1723); font-size: 1.1rem; }
+.filters-sidebar form p { margin: 0 0 1rem; }
+.filters-sidebar form input, .filters-sidebar form select {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  min-height: 44px;
+  padding: .6rem;
+  border: 1px solid var(--cm-border, #e9e3ee);
+  border-radius: var(--cm-radius-sm, 8px);
+}
+.filter-group { margin-bottom: 1.4rem; padding-bottom: 1.2rem; border-bottom: 1px solid var(--cm-border, #e9e3ee); }
+.filter-group:last-child { margin: 0; padding: 0; border: 0; }
+.filter-group h4 { margin: 0 0 .75rem; color: var(--cm-gray-dark, #3a3444); font-size: .78rem; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; }
+.filter-options { display: flex; flex-direction: column; gap: .55rem; }
+.filter-option { display: flex; align-items: center; gap: .55rem; min-width: 0; min-height: 44px; color: var(--cm-gray-dark, #3a3444); font-size: .88rem; cursor: pointer; overflow-wrap: anywhere; }
+.filter-option input { flex: 0 0 20px; width: 20px; height: 20px; margin: 0; accent-color: var(--cm-primary, #7522ae); }
+.price-inputs { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; gap: .45rem; }
+.price-inputs input { width: 100%; min-width: 0; }
+.btn-clear-filters { width: 100%; min-height: 44px; padding: .65rem; border: 1px solid var(--cm-border, #e9e3ee); border-radius: var(--cm-radius-sm, 8px); background: transparent; color: var(--cm-gray-dark, #3a3444); font-weight: 600; cursor: pointer; }
+.ads-header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem; min-width: 0; margin-bottom: 1.4rem; }
+.ads-header h1, .ads-header h2 { min-width: 0; margin: 0; color: var(--cm-secondary, #1a1723); font-size: 1.4rem; letter-spacing: -.03em; overflow-wrap: anywhere; }
+.result-count { color: var(--cm-muted, #6b6478); font-size: .88rem; }
+.sort-select { max-width: 100%; min-height: 44px; padding: .55rem 1rem; border: 1px solid var(--cm-border, #e9e3ee); border-radius: 40px; background: var(--cm-surface, #fff); color: var(--cm-gray-dark, #3a3444); }
+.cm-search-results { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1rem; width: 100%; }
+.cm-search-result {
+  display: grid;
+  align-content: start;
+  gap: .6rem;
+  width: 100%;
+  max-width: 100%;
+  padding: 1rem;
+  border: 1px solid var(--cm-border, #e9e3ee);
+  border-radius: var(--cm-radius, 16px);
+  background: var(--cm-surface, #fff);
+  box-shadow: var(--cm-shadow-card, 0 2px 8px rgba(117, 34, 174, .03));
+  overflow-wrap: anywhere;
+}
+.cm-search-result > a { display: block; min-width: 0; }
+.cm-search-result img { display: block; width: 100%; max-height: 240px; aspect-ratio: 4 / 3; border-radius: 10px; object-fit: cover; }
+.cm-search-result h2 { min-width: 0; margin: 0; color: var(--cm-secondary, #1a1723); font-size: 1.1rem; line-height: 1.35; overflow-wrap: anywhere; }
+.cm-search-result p { min-width: 0; margin: 0; overflow-wrap: anywhere; }
+.cm-search-pagination { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: .75rem; margin-top: 1.5rem; }
+.cm-search-pagination a { display: inline-flex; min-height: 44px; align-items: center; padding: .5rem .85rem; border: 1px solid var(--cm-border, #e9e3ee); border-radius: 999px; }
+.cm-search-pagination a:focus-visible { outline: 3px solid var(--cm-primary-medium, #a324cf); outline-offset: 2px; }
+.load-more-container { display: flex; justify-content: center; margin-top: 2.5rem; }
+.btn-load { min-height: 44px; padding: .75rem 2rem; border: 1px solid var(--cm-border, #e9e3ee); border-radius: 40px; background: var(--cm-surface, #fff); color: var(--cm-gray-dark, #3a3444); font-weight: 600; box-shadow: var(--cm-shadow-sm, 0 4px 12px rgba(117, 34, 174, .04)); }
+.btn-load:hover { border-color: var(--cm-primary-medium, #a324cf); background: var(--cm-primary-soft, #f7edfb); color: var(--cm-primary, #7522ae); }
+@media (min-width: 37.5rem) {
+  .cm-search-filters { grid-template-columns: repeat(2, minmax(0, 1fr)); padding: 1.25rem; }
+  .cm-search-results { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .cm-search-filters button { grid-column: 1 / -1; }
+}
+@media (min-width: 64rem) {
+  .filters-sidebar { position: sticky; top: 90px; padding: 1.5rem; }
+}
+@media (min-width: 60rem) {
+  .cm-search-filters { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .cm-search-results { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .cm-search-filters button { grid-column: auto; }
+}

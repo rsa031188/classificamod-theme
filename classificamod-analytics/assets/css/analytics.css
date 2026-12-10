@@ -1,0 +1,32 @@
+.cm-analytics-filter, .cm-analytics-filter * { box-sizing: border-box; }
+.cm-analytics-filter {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: .85rem;
+  width: 100%;
+  max-width: 900px;
+  min-width: 0;
+  margin: 1rem 0;
+  padding: 1rem;
+  border: 1px solid var(--cm-border, #e9e3ee);
+  border-radius: var(--cm-radius, 16px);
+  background: var(--cm-surface, #fff);
+}
+.cm-analytics-filter label { display: grid; gap: .4rem; min-width: 0; color: var(--cm-gray-dark, #3a3444); font-weight: 600; }
+.cm-analytics-filter input, .cm-analytics-filter select {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  min-height: 48px;
+  padding: .7rem .8rem;
+  border: 1px solid var(--cm-border, #d8c9df);
+  border-radius: 10px;
+  background: var(--cm-surface, #fff);
+  color: var(--cm-secondary, #1a1723);
+  font: inherit;
+}
+.cm-analytics-filter button { min-height: 48px; background: var(--cm-primary, #7522ae); color: #fff; font-weight: 700; }
+.cm-analytics-filter :focus-visible { outline: 3px solid var(--cm-primary-medium, #a324cf); outline-offset: 2px; }
+.cm-analytics-table { display: block; width: 100%; max-width: 100%; overflow-x: auto; }
+.cm-analytics-table th, .cm-analytics-table td { white-space: nowrap; }
+@media (min-width: 40rem) { .cm-analytics-filter { grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: end; padding: 1.25rem; } }

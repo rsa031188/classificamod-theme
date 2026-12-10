@@ -15,12 +15,14 @@ final class ClassificaMod_Boost {
 		add_action( 'rest_api_init', array( $this, 'routes' ) );
 		add_action( 'admin_menu', array( $this, 'admin_menu' ) );
 		add_action( 'init', array( $this, 'handle_form' ) );
+		add_action( 'wp_enqueue_scripts', array( $this, 'enqueue_styles' ) );
 		add_shortcode( 'cm_boost_campaigns', array( $this, 'shortcode' ) );
 		add_filter( 'the_title', array( $this, 'label_title' ), 20, 2 );
 		add_filter( 'classificamod_boost_sponsored', array( $this, 'filter_sponsored' ), 10, 2 );
 		add_action( 'classificamod_boost_expire_campaigns', array( $this, 'expire_campaigns' ) );
 		add_action( 'classificamod_payment_status_changed', array( $this, 'handle_payment_status' ), 10, 5 );
 	}
+	public function enqueue_styles() { wp_enqueue_style( 'classificamod-boost', plugins_url( 'assets/css/boost.css', __FILE__ ), array(), CLASSIFICAMOD_BOOST_VERSION ); }
 	public static function activate() {
 		global $wpdb; require_once ABSPATH . 'wp-admin/includes/upgrade.php';
 		$table = $wpdb->prefix . 'cm_boost_campaigns';

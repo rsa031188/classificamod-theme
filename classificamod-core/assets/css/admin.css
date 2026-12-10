@@ -1,0 +1,2 @@
+.cm-admin-summary { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap: 1rem; }
+.cm-admin-summary .card { min-width: 0; margin: 0; overflow-wrap: anywhere; }

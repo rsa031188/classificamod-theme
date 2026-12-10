@@ -7,10 +7,10 @@ const { test } = require('node:test');
 
 const root = path.join(__dirname, '..');
 const frontPage = fs.readFileSync(path.join(root, 'classificamod', 'front-page.php'), 'utf8');
-const stylesheet = fs.readFileSync(path.join(root, 'classificamod', 'style.css'), 'utf8');
+const stylesheet = fs.readFileSync(path.join(root, 'classificamod-search', 'assets', 'css', 'search.css'), 'utf8');
 
 test('condition options share the aligned filter checkbox component', () => {
   assert.match(frontPage, /array\('novo','usado','seminovo','recondicionado'\).*class="filter-option"/);
-  assert.match(stylesheet, /\.filter-option\{display:flex;align-items:center;gap:\.55rem;[^}]*\}/);
-  assert.match(stylesheet, /\.filter-option input\{[^}]*margin:0;flex:0 0 16px\}/);
+  assert.match(stylesheet, /\.filter-option \{[^}]*display: flex;[^}]*align-items: center;[^}]*gap: \.55rem/);
+  assert.match(stylesheet, /\.filter-option input \{[^}]*flex: 0 0 20px;[^}]*margin: 0/);
 });
