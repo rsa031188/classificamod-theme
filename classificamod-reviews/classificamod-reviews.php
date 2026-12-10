@@ -10,7 +10,8 @@
 if ( ! defined( 'ABSPATH' ) ) { exit; } if ( defined( 'CLASSIFICAMOD_REVIEWS_BOOTSTRAPPED' ) ) { return; }
 define( 'CLASSIFICAMOD_REVIEWS_BOOTSTRAPPED', true ); define( 'CLASSIFICAMOD_REVIEWS_VERSION', '1.0.0' );
 final class ClassificaMod_Reviews {
-	public function __construct(){add_action('rest_api_init',array($this,'routes'));add_action('admin_menu',array($this,'admin_menu'));add_action('init',array($this,'handle_form'));add_shortcode('cm_reviews',array($this,'shortcode'));add_filter('classificamod_reviews_summary',array($this,'summary'),10,2); }
+	public function __construct(){add_action('rest_api_init',array($this,'routes'));add_action('admin_menu',array($this,'admin_menu'));add_action('init',array($this,'handle_form'));add_action('wp_enqueue_scripts',array($this,'enqueue_styles'));add_shortcode('cm_reviews',array($this,'shortcode'));add_filter('classificamod_reviews_summary',array($this,'summary'),10,2); }
+	public function enqueue_styles(){wp_enqueue_style('classificamod-reviews',plugins_url('assets/css/reviews.css',__FILE__),array(),CLASSIFICAMOD_REVIEWS_VERSION);}
 	public static function activate(){global $wpdb;require_once ABSPATH.'wp-admin/includes/upgrade.php';$table=$wpdb->prefix.'cm_reviews';dbDelta("CREATE TABLE $table (
 		id bigint(20) unsigned NOT NULL AUTO_INCREMENT,listing_id bigint(20) unsigned NOT NULL,seller_id bigint(20) unsigned NOT NULL,buyer_id bigint(20) unsigned NOT NULL,rating tinyint(3) unsigned NOT NULL,body text NOT NULL,status varchar(20) NOT NULL DEFAULT 'pending',verified_purchase tinyint(1) unsigned NOT NULL DEFAULT 0,created_at datetime NOT NULL,updated_at datetime NOT NULL,
 		PRIMARY KEY (id),UNIQUE KEY listing_buyer (listing_id,buyer_id),KEY seller_status (seller_id,status),KEY listing_status (listing_id,status)

@@ -1,6 +1,12 @@
 <?php
 if ( ! defined( 'ABSPATH' ) ) { exit; }
 function classificamod_core_create_listing_with_limit( $user_id, $limit, $post_data ) {
+    $post_data['post_title'] = sanitize_text_field( (string) ( $post_data['post_title'] ?? '' ) );
+    $post_data['post_content'] = wp_kses_post( (string) ( $post_data['post_content'] ?? '' ) );
+    $length_error = ClassificaMod_Listing_Limits::validate_submission( $post_data['post_title'] ?? '', $post_data['post_content'] ?? '' );
+    if ( is_wp_error( $length_error ) ) {
+        return $length_error;
+    }
     global $wpdb;
     $user_id = absint( $user_id );
     $lock_name = 'cm_listing_limit_' . $user_id;
@@ -68,8 +74,12 @@ class ClassificaMod_REST {
         }
         $title = sanitize_text_field( (string) $request->get_param( 'title' ) );
         $content = wp_kses_post( (string) $request->get_param( 'content' ) );
-        if ( strlen( $title ) < 4 || strlen( $title ) > 120 || strlen( wp_strip_all_tags( $content ) ) < 20 ) {
-            return new WP_Error( 'invalid_listing', __( 'Informe um título válido e uma descrição com pelo menos 20 caracteres.', 'classificamod-core' ), array( 'status' => 400 ) );
+        if ( ClassificaMod_Listing_Limits::character_count( $title ) < 4 || ClassificaMod_Listing_Limits::character_count( $content ) < 20 ) {
+            return new WP_Error( 'invalid_listing', __( 'Informe um título com pelo menos 4 caracteres e uma descrição com pelo menos 20 caracteres.', 'classificamod-core' ), array( 'status' => 400 ) );
+        }
+        $length_error = ClassificaMod_Listing_Limits::validate_submission( $title, $content, $post );
+        if ( is_wp_error( $length_error ) ) {
+            return $length_error;
         }
         $price = $request->get_param( 'price' );
         if ( null !== $price && ( ! is_numeric( $price ) || (float) $price < 0 ) ) {
@@ -85,8 +95,12 @@ class ClassificaMod_REST {
     public function create( $request ) {
         $title = sanitize_text_field( $request['title'] ?? '' );
         $content = wp_strip_all_tags( (string) ( $request['content'] ?? '' ) );
-        if ( strlen( $title ) < 4 || strlen( $title ) > 120 || strlen( $content ) < 20 ) {
-            return new WP_Error( 'invalid_listing', __( 'Informe um título válido e uma descrição com pelo menos 20 caracteres.', 'classificamod-core' ), array( 'status' => 400 ) );
+        if ( ClassificaMod_Listing_Limits::character_count( $title ) < 4 || ClassificaMod_Listing_Limits::character_count( $content ) < 20 ) {
+            return new WP_Error( 'invalid_listing', __( 'Informe um título com pelo menos 4 caracteres e uma descrição com pelo menos 20 caracteres.', 'classificamod-core' ), array( 'status' => 400 ) );
+        }
+        $length_error = ClassificaMod_Listing_Limits::validate_submission( $title, $content );
+        if ( is_wp_error( $length_error ) ) {
+            return $length_error;
         }
         $user_id = get_current_user_id();
         $limit = function_exists( 'classificamod_plan_limit' ) ? (int) classificamod_plan_limit( $user_id ) : 10;

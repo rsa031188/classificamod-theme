@@ -24,6 +24,7 @@ Versão atual: **1.1.0**.
 - Colunas administrativas para preço, status e visualizações.
 - Shortcodes `[listing_grid]`, `[listing_latest]`, `[listing_featured]`, `[listing_search]`, `[listing_submit_form]`, `[listing_favorites]`, `[listing_register]`, `[listing_login]` e `[listing_account]`.
 - Endpoints REST: `GET|POST /wp-json/classificamod/v1/listings` e `GET|PUT|PATCH /wp-json/classificamod/v1/listings/{id}`. Criação exige login e fica pendente; edição exige que o autor autenticado tenha capacidade de editar o anúncio e também volta à moderação.
+- Títulos de anúncios têm limite de 60 caracteres e descrições de 1000, validados nos formulários, APIs e editor; valores antigos acima do limite permanecem intactos se não forem alterados.
 - Favoritos persistentes por usuário em `[listing_favorites]`; a ação de favoritar exige login e nonce. `[classificamod_favorites]` no tema usa a mesma operação do Core.
 - Dados não são removidos ao desativar o plugin.
 

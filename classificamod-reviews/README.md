@@ -19,5 +19,6 @@ O filtro `classificamod_reviews_eligible` pode reforçar essa elegibilidade por 
 - shortcode `[cm_reviews]` oferece avaliação elegível no anúncio, lista aprovações públicas e permite denunciar avaliações de terceiros;
 - painel administrativo permite analisar texto/denúncias e aprovar, rejeitar ou marcar avaliações reportadas;
 - filtro `classificamod_reviews_summary` fornece média real para a integração de avaliações do tema.
+- a folha `assets/css/reviews.css` aplica bordas responsivas e foco visível aos formulários públicos, sem alterar o fluxo de avaliações.
 
 Endpoints REST em `/wp-json/classificamod-reviews/v1/`.
