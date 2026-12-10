@@ -8,6 +8,13 @@ const { test } = require('node:test');
 const root = path.join(__dirname, '..');
 const plugins = ['classificamod-payments','classificamod-boost','classificamod-messaging','classificamod-analytics','classificamod-verification','classificamod-search','classificamod-reviews'];
 
+test('admin sidebar disables the front-end toolbar for new users only', () => {
+  const php = fs.readFileSync(path.join(root, 'classificamod-admin-sidebar', 'classificamod-admin-sidebar.php'), 'utf8');
+  assert.match(php, /function classificamod_admin_sidebar_disable_frontend_toolbar_for_new_users\(\s*\$user_id\s*\)/);
+  assert.match(php, /add_action\(\s*'user_register'\s*,\s*'classificamod_admin_sidebar_disable_frontend_toolbar_for_new_users'\s*\)/);
+  assert.match(php, /update_user_meta\(\s*\$user_id\s*,\s*'show_admin_bar_front'\s*,\s*'false'\s*\)/);
+});
+
 for (const plugin of plugins) {
   test(`${plugin} is independently installable and documented`, () => {
     const php = fs.readFileSync(path.join(root, plugin, `${plugin}.php`), 'utf8');
