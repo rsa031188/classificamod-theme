@@ -11,7 +11,8 @@ Plugin independente que oculta visualmente a barra lateral de navegação do wp-
 
 - O plugin carrega uma folha de estilos somente nas telas administrativas e somente para contas sem `manage_options`.
 - A folha oculta a navegação lateral e remove a margem esquerda correspondente do conteúdo e do rodapé.
+- Para novas contas, o plugin desativa a preferência de perfil **Mostrar a barra de ferramentas ao visualizar o site**. As preferências de contas existentes não são alteradas.
 - A alteração é apenas visual: não bloqueia URLs, páginas, ações ou qualquer acesso ao wp-admin.
-- O plugin não altera papéis, capacidades, permissões nem o cadastro de usuários. O WordPress continua responsável por autorizar cada acesso com suas capacidades nativas.
+- A preferência da barra de ferramentas e a navegação oculta não alteram papéis, capacidades ou permissões. O WordPress continua responsável por autorizar cada acesso com suas capacidades nativas.
 
 Compatível com WordPress 6.4 ou superior e PHP 8.1 ou superior.

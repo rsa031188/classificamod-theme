@@ -26,3 +26,8 @@ function classificamod_admin_sidebar_enqueue_styles() {
     );
 }
 add_action( 'admin_enqueue_scripts', 'classificamod_admin_sidebar_enqueue_styles' );
+
+function classificamod_admin_sidebar_disable_frontend_toolbar_for_new_users( $user_id ) {
+    update_user_meta( $user_id, 'show_admin_bar_front', 'false' );
+}
+add_action( 'user_register', 'classificamod_admin_sidebar_disable_frontend_toolbar_for_new_users' );
