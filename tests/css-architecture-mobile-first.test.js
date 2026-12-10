@@ -68,7 +68,8 @@ test('public module styles use mobile defaults and progressive min-width enhance
   assert.match(styles.search, /\.cm-search-results \{[^}]*grid-template-columns: repeat\(2, minmax\(0, 1fr\)\)/);
   assert.match(styles.accounts, /\.cm-owned-listing \{[^}]*grid-template-columns: 52px minmax\(0, 1fr\)/);
   assert.match(styles.search, /\.filter-option \{[^}]*min-height: 44px/);
-  assert.match(styles.search, /grid-template-columns: minmax\(0, 1fr\) auto minmax\(0, 1fr\)/);
+  assert.match(styles.search, /\.price-inputs \{[^}]*grid-template-columns: minmax\(0, 1fr\)/);
+  assert.match(styles.legacySearch, /\.price-inputs \{[^}]*grid-template-columns: minmax\(0, 1fr\)/);
 });
 
 test('listing content, images, forms, and result labels can shrink and wrap at narrow widths', () => {
