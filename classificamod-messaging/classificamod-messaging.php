@@ -10,7 +10,8 @@
 if ( ! defined( 'ABSPATH' ) ) { exit; }
 if ( defined( 'CLASSIFICAMOD_MESSAGING_BOOTSTRAPPED' ) ) { return; } define( 'CLASSIFICAMOD_MESSAGING_BOOTSTRAPPED', true ); define( 'CLASSIFICAMOD_MESSAGING_VERSION', '1.0.0' );
 final class ClassificaMod_Messaging {
-	public function __construct(){ add_action('rest_api_init',array($this,'routes'));add_action('init',array($this,'handle_form'));add_shortcode('cm_messaging',array($this,'shortcode')); }
+	public function __construct(){ add_action('rest_api_init',array($this,'routes'));add_action('init',array($this,'handle_form'));add_action('wp_enqueue_scripts',array($this,'enqueue_styles'));add_shortcode('cm_messaging',array($this,'shortcode')); }
+	public function enqueue_styles(){wp_enqueue_style('classificamod-messaging',plugins_url('assets/css/messaging.css',__FILE__),array(),CLASSIFICAMOD_MESSAGING_VERSION);}
 	public static function activate(){
 		global $wpdb; require_once ABSPATH.'wp-admin/includes/upgrade.php';
 		dbDelta("CREATE TABLE {$wpdb->prefix}cm_conversations (
