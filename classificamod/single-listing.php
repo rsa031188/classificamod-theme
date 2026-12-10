@@ -46,7 +46,7 @@ while ( have_posts() ) :
 		</div>
 		<div class="section">
 			<h2><?php esc_html_e( 'Descrição', 'classificamod' ); ?></h2>
-			<?php the_content(); ?>
+			<div class="single-ad__description"><?php the_content(); ?></div>
 			<?php do_action( 'classificamod_after_ad_content' ); ?>
 			<?php if ( shortcode_exists( 'cm_messaging' ) ) { echo do_shortcode( '[cm_messaging]' ); } ?>
 			<?php if ( shortcode_exists( 'cm_reviews' ) ) { echo do_shortcode( '[cm_reviews]' ); } ?>

@@ -1,0 +1,11 @@
+.cm-reviews,.cm-reviews *{box-sizing:border-box}
+.cm-reviews{width:100%;max-width:100%;min-width:0;color:var(--cm-secondary,#1a1723)}
+.cm-reviews form{display:grid;gap:.9rem;width:100%;max-width:100%;min-width:0;margin:1.25rem 0;padding:clamp(1rem,3vw,1.5rem);border:1px solid var(--cm-border,#e9e3ee);border-radius:16px;background:var(--cm-surface,#fff);box-shadow:var(--cm-shadow-sm,0 4px 12px rgba(117,34,174,.04))}
+.cm-reviews form label{display:grid;gap:.4rem;color:var(--cm-gray-dark,#3a3444);font-weight:600;line-height:1.4}
+.cm-reviews input:not([type=hidden]),.cm-reviews select,.cm-reviews textarea{display:block;width:100%;max-width:100%;min-width:0;min-height:44px;padding:.7rem .8rem;border:1px solid var(--cm-border,#d8c9df);border-radius:10px;background:var(--cm-surface,#fff);color:var(--cm-secondary,#1a1723);font:inherit}
+.cm-reviews textarea{min-height:125px;resize:vertical;overflow-wrap:anywhere}
+.cm-reviews input:focus-visible,.cm-reviews select:focus-visible,.cm-reviews textarea:focus-visible,.cm-reviews button:focus-visible{outline:3px solid var(--cm-primary-medium,#a324cf);outline-offset:2px;border-color:var(--cm-primary,#7522ae)}
+.cm-reviews form button{justify-self:start;min-height:44px;padding:.7rem 1.2rem;border:1px solid var(--cm-primary,#7522ae);border-radius:999px;background:var(--cm-primary,#7522ae);color:#fff;font:inherit;font-weight:700;cursor:pointer}
+.cm-reviews form button:hover{background:var(--cm-primary-medium,#a324cf);border-color:var(--cm-primary-medium,#a324cf)}
+.cm-reviews .cm-review-list li{max-width:100%;min-width:0;overflow-wrap:anywhere}
+@media(max-width:600px){.cm-reviews form{padding:1rem;border-radius:14px}.cm-reviews form button{width:100%}}
