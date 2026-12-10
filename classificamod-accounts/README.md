@@ -53,7 +53,7 @@ Os metadados legados `cm_account_plan` e `cm_premium_expires_at`, o filtro `clas
 - Integra-se ao hook `classificamod_after_registration` do Core.
 - Lista anúncios do CPT `listing` na área do usuário.
 - Compartilha os hooks `classificamod_after_registration` e `classificamod_accounts_registered`.
-- Usa as classes `.cm-account-form`, `.cm-account-dashboard` e `.cm-account-notice`, estilizadas nativamente pelo tema.
+- É proprietário das classes `.cm-account-form`, `.cm-account-dashboard` e `.cm-account-notice`, com estilos responsivos em `assets/css/accounts.css`; o Core mantém apenas um fallback de conta com classes isoladas para instalações sem Accounts.
 - Não substitui o tema nem exige Elementor.
 - Administradores recebem capacidades de gerenciamento dos planos.
 - A área administrativa lista entitlements e permite revogar um benefício; não oferece confirmação manual de pagamentos.

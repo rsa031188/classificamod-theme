@@ -1,0 +1,31 @@
+.cm-verification, .cm-verification * { box-sizing: border-box; }
+.cm-verification { width: 100%; max-width: 760px; min-width: 0; margin: 1.25rem auto; overflow-wrap: anywhere; }
+.cm-verification form {
+  display: grid;
+  gap: 1rem;
+  width: 100%;
+  min-width: 0;
+  margin: 1rem 0;
+  padding: 1rem;
+  border: 1px solid var(--cm-border, #e9e3ee);
+  border-radius: var(--cm-radius, 16px);
+  background: var(--cm-surface, #fff);
+}
+.cm-verification label { display: grid; gap: .5rem; min-width: 0; color: var(--cm-gray-dark, #3a3444); font-weight: 600; }
+.cm-verification textarea {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  min-height: 160px;
+  padding: .8rem;
+  border: 1px solid var(--cm-border, #d8c9df);
+  border-radius: 10px;
+  background: var(--cm-surface, #fff);
+  color: var(--cm-secondary, #1a1723);
+  font: inherit;
+  overflow-wrap: anywhere;
+  resize: vertical;
+}
+.cm-verification textarea:focus-visible, .cm-verification button:focus-visible { outline: 3px solid var(--cm-primary-medium, #a324cf); outline-offset: 2px; }
+.cm-verification button { min-height: 48px; background: var(--cm-primary, #7522ae); color: #fff; font-weight: 700; }
+@media (min-width: 37.5rem) { .cm-verification form { padding: 1.5rem; } }

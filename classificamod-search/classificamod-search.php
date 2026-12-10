@@ -10,7 +10,8 @@
 if ( ! defined( 'ABSPATH' ) ) { exit; } if ( defined( 'CLASSIFICAMOD_SEARCH_BOOTSTRAPPED' ) ) { return; }
 define( 'CLASSIFICAMOD_SEARCH_BOOTSTRAPPED', true ); define( 'CLASSIFICAMOD_SEARCH_VERSION', '1.0.0' );
 final class ClassificaMod_Search {
-	public function __construct(){add_action('rest_api_init',array($this,'routes'));add_shortcode('cm_search',array($this,'shortcode')); }
+	public function __construct(){add_action('rest_api_init',array($this,'routes'));add_action('wp_enqueue_scripts',array($this,'enqueue_styles'));add_shortcode('cm_search',array($this,'shortcode')); }
+	public function enqueue_styles(){wp_enqueue_style('classificamod-search',plugins_url('assets/css/search.css',__FILE__),array(),CLASSIFICAMOD_SEARCH_VERSION);}
 	public static function activate(){flush_rewrite_rules();} public static function deactivate(){flush_rewrite_rules();}
 	public function routes(){register_rest_route('classificamod-search/v1','/listings',array('methods'=>'GET','permission_callback'=>'__return_true','callback'=>array($this,'search')));}
 	public function search($request){

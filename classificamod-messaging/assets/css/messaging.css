@@ -1,13 +1,58 @@
-.cm-message-start,.cm-messaging form,.cm-messaging,.cm-messaging *{box-sizing:border-box}
-.cm-messaging{width:100%;max-width:100%;min-width:0;color:var(--cm-secondary,#1a1723);overflow-wrap:anywhere}
-.cm-messaging ul,.cm-messaging-thread{max-width:100%;min-width:0;padding-inline-start:1.25rem}
-.cm-messaging li{max-width:100%;min-width:0;overflow-wrap:anywhere;word-break:normal}
-.cm-messaging-thread p{overflow-wrap:anywhere;word-break:normal}
-.cm-message-start,.cm-messaging form{display:grid;gap:.9rem;width:100%;max-width:100%;min-width:0;margin:1rem 0;padding:clamp(1rem,3vw,1.5rem);border:1px solid var(--cm-border,#e9e3ee);border-radius:16px;background:var(--cm-surface,#fff);box-shadow:var(--cm-shadow-sm,0 4px 12px rgba(117,34,174,.04))}
-.cm-messaging form label{display:grid;gap:.4rem;min-width:0;color:var(--cm-gray-dark,#3a3444);font-weight:600;line-height:1.4}
-.cm-messaging input:not([type=hidden]),.cm-messaging select,.cm-messaging textarea{display:block;width:100%;max-width:100%;min-width:0;min-height:48px;padding:.75rem .85rem;border:1px solid var(--cm-border,#d8c9df);border-radius:10px;background:var(--cm-surface,#fff);color:var(--cm-secondary,#1a1723);font:inherit}
-.cm-messaging textarea{min-height:160px;resize:vertical;overflow-wrap:anywhere}
-.cm-messaging input:focus-visible,.cm-messaging select:focus-visible,.cm-messaging textarea:focus-visible,.cm-messaging button:focus-visible,.cm-message-start button:focus-visible{outline:3px solid var(--cm-primary-medium,#a324cf);outline-offset:2px;border-color:var(--cm-primary,#7522ae)}
-.cm-messaging form button,.cm-message-start button{display:inline-flex;align-items:center;justify-content:center;justify-self:start;min-height:48px;padding:.75rem 1.2rem;border:1px solid var(--cm-primary,#7522ae);border-radius:999px;background:var(--cm-primary,#7522ae);color:#fff;font:inherit;font-weight:700;cursor:pointer}
-.cm-messaging form button:hover,.cm-message-start button:hover{background:var(--cm-primary-medium,#a324cf);border-color:var(--cm-primary-medium,#a324cf)}
-@media(max-width:600px){.cm-message-start,.cm-messaging form{padding:1rem;border-radius:14px}.cm-messaging form button,.cm-message-start button{width:100%}}
+.cm-message-start, .cm-messaging form, .cm-messaging, .cm-messaging * { box-sizing: border-box; }
+.cm-messaging { width: 100%; max-width: 100%; min-width: 0; color: var(--cm-secondary, #1a1723); overflow-wrap: anywhere; }
+.cm-messaging ul, .cm-messaging-thread { max-width: 100%; min-width: 0; padding-inline-start: 1.25rem; }
+.cm-messaging li, .cm-messaging-thread p { max-width: 100%; min-width: 0; overflow-wrap: anywhere; word-break: normal; }
+.cm-message-start, .cm-messaging form {
+  display: grid;
+  gap: .9rem;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  margin: 1rem 0;
+  padding: 1rem;
+  border: 1px solid var(--cm-border, #e9e3ee);
+  border-radius: 14px;
+  background: var(--cm-surface, #fff);
+  box-shadow: var(--cm-shadow-sm, 0 4px 12px rgba(117, 34, 174, .04));
+}
+.cm-messaging form label { display: grid; gap: .4rem; min-width: 0; color: var(--cm-gray-dark, #3a3444); font-weight: 600; line-height: 1.4; }
+.cm-messaging input:not([type="hidden"]), .cm-messaging select, .cm-messaging textarea {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  min-height: 48px;
+  padding: .75rem .85rem;
+  border: 1px solid var(--cm-border, #d8c9df);
+  border-radius: 10px;
+  background: var(--cm-surface, #fff);
+  color: var(--cm-secondary, #1a1723);
+  font: inherit;
+}
+.cm-messaging textarea { min-height: 160px; resize: vertical; overflow-wrap: anywhere; }
+.cm-messaging input:focus-visible, .cm-messaging select:focus-visible, .cm-messaging textarea:focus-visible, .cm-messaging button:focus-visible, .cm-message-start button:focus-visible {
+  border-color: var(--cm-primary, #7522ae);
+  outline: 3px solid var(--cm-primary-medium, #a324cf);
+  outline-offset: 2px;
+}
+.cm-messaging form button, .cm-message-start button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  justify-self: stretch;
+  min-width: 0;
+  min-height: 48px;
+  padding: .75rem 1.2rem;
+  border: 1px solid var(--cm-primary, #7522ae);
+  border-radius: 999px;
+  background: var(--cm-primary, #7522ae);
+  color: #fff;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+.cm-messaging form button:hover, .cm-message-start button:hover { border-color: var(--cm-primary-medium, #a324cf); background: var(--cm-primary-medium, #a324cf); }
+@media (min-width: 37.5rem) {
+  .cm-message-start, .cm-messaging form { padding: 1.5rem; border-radius: 16px; }
+  .cm-messaging form button, .cm-message-start button { justify-self: start; min-width: 10rem; }
+}

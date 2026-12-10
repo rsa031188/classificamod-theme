@@ -1,0 +1,51 @@
+.cm-sponsored {
+  display: inline-flex;
+  width: fit-content;
+  max-width: 100%;
+  min-height: 28px;
+  align-items: center;
+  padding: .25rem .65rem;
+  border: 1px solid #d5a227;
+  border-radius: 999px;
+  background: #fff6d8;
+  color: #654500;
+  font-size: .75rem;
+  font-weight: 800;
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+}
+.cm-boost-campaign-form, .cm-boost-campaign-form * { box-sizing: border-box; }
+.cm-boost-campaign-form {
+  display: grid;
+  gap: 1rem;
+  width: 100%;
+  max-width: 900px;
+  min-width: 0;
+  margin: 1rem 0;
+  padding: 1rem;
+  border: 1px solid var(--cm-border, #e9e3ee);
+  border-radius: var(--cm-radius, 16px);
+  background: var(--cm-surface, #fff);
+  overflow-wrap: anywhere;
+}
+.cm-boost-campaign-form label { display: grid; gap: .4rem; min-width: 0; color: var(--cm-gray-dark, #3a3444); font-weight: 600; }
+.cm-boost-campaign-form input, .cm-boost-campaign-form select {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  min-height: 48px;
+  padding: .7rem .8rem;
+  border: 1px solid var(--cm-border, #d8c9df);
+  border-radius: 10px;
+  background: var(--cm-surface, #fff);
+  color: var(--cm-secondary, #1a1723);
+  font: inherit;
+}
+.cm-boost-campaign-form button { min-height: 48px; background: var(--cm-primary, #7522ae); color: #fff; font-weight: 700; }
+.cm-boost-campaign-form :focus-visible { outline: 3px solid var(--cm-primary-medium, #a324cf); outline-offset: 2px; }
+.cm-boost-campaigns { display: block; width: 100%; max-width: 100%; overflow-x: auto; }
+.cm-boost-campaigns th, .cm-boost-campaigns td { white-space: nowrap; }
+@media (min-width: 40rem) {
+  .cm-boost-campaign-form { grid-template-columns: repeat(2, minmax(0, 1fr)); padding: 1.5rem; }
+  .cm-boost-campaign-form button { align-self: end; }
+}

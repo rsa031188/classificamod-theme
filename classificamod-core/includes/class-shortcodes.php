@@ -66,24 +66,24 @@ class ClassificaMod_Shortcodes {
     }
 
     public function form() {
-        if ( ! is_user_logged_in() ) { return '<div class="cm-account-notice"><a href="' . esc_url( home_url( '/entrar/' ) ) . '">' . esc_html__( 'Entre na sua conta', 'classificamod-core' ) . '</a> ' . esc_html__( 'para publicar um anúncio.', 'classificamod-core' ) . '</div>'; }
+        if ( ! is_user_logged_in() ) { return '<div class="cm-listing-notice"><a href="' . esc_url( home_url( '/entrar/' ) ) . '">' . esc_html__( 'Entre na sua conta', 'classificamod-core' ) . '</a> ' . esc_html__( 'para publicar um anúncio.', 'classificamod-core' ) . '</div>'; }
         $notice = '';
         if ( isset( $_POST['classificamod_submit_nonce'] ) && wp_verify_nonce( sanitize_text_field( wp_unslash( $_POST['classificamod_submit_nonce'] ) ), 'classificamod_submit' ) ) {
             $result = $this->save_frontend_listing();
-            if ( is_wp_error( $result ) ) { $notice = '<div class="cm-account-notice cm-account-notice--error" role="alert">' . esc_html( $result->get_error_message() ) . '</div>'; }
-            else { $notice = '<div class="cm-account-notice" role="status">' . esc_html__( 'Anúncio enviado para moderação. Você poderá acompanhar o status na sua conta.', 'classificamod-core' ) . '</div>'; }
+            if ( is_wp_error( $result ) ) { $notice = '<div class="cm-listing-notice cm-listing-notice--error" role="alert">' . esc_html( $result->get_error_message() ) . '</div>'; }
+            else { $notice = '<div class="cm-listing-notice" role="status">' . esc_html__( 'Anúncio enviado para moderação. Você poderá acompanhar o status na sua conta.', 'classificamod-core' ) . '</div>'; }
         }
         $editing_id = absint( $_GET['edit_listing'] ?? 0 );
         $editing = $editing_id ? get_post( $editing_id ) : null;
         if ( $editing_id && ( ! $editing || 'listing' !== $editing->post_type || (int) $editing->post_author !== get_current_user_id() || ! current_user_can( 'edit_post', $editing_id ) || ! in_array( $editing->post_status, array( 'publish', 'pending', 'draft' ), true ) ) ) {
-            return $notice . '<div class="cm-account-notice cm-account-notice--error" role="alert">' . esc_html__( 'Você não pode editar este anúncio.', 'classificamod-core' ) . '</div>';
+            return $notice . '<div class="cm-listing-notice cm-listing-notice--error" role="alert">' . esc_html__( 'Você não pode editar este anúncio.', 'classificamod-core' ) . '</div>';
         }
         $categories = get_terms( array( 'taxonomy' => 'listing_category', 'hide_empty' => false ) );
         $conditions = get_terms( array( 'taxonomy' => 'listing_condition', 'hide_empty' => false ) );
         $types = get_terms( array( 'taxonomy' => 'listing_type', 'hide_empty' => false ) );
         $states = get_terms( array( 'taxonomy' => 'listing_state', 'hide_empty' => false, 'orderby' => 'name' ) );
         ob_start(); echo $notice; ?>
-        <form class="cm-account-form cm-listing-form" method="post" enctype="multipart/form-data">
+        <form class="cm-listing-form" method="post" enctype="multipart/form-data">
             <?php if ( $editing ) : ?><input type="hidden" name="listing_id" value="<?php echo esc_attr( $editing_id ); ?>"><?php endif; ?>
             <p><label for="cm-listing-title"><?php esc_html_e( 'Título do anúncio', 'classificamod-core' ); ?><input id="cm-listing-title" name="listing_title" value="<?php echo esc_attr( $editing ? $editing->post_title : '' ); ?>" required <?php if ( ! $editing || ClassificaMod_Listing_Limits::character_count( $editing->post_title ) <= ClassificaMod_Listing_Limits::TITLE_MAX_LENGTH ) : ?>maxlength="60"<?php endif; ?> placeholder="Ex.: Bicicleta urbana em ótimo estado"></label><small><?php esc_html_e( 'Máximo de 60 caracteres.', 'classificamod-core' ); ?><?php if ( $editing && ClassificaMod_Listing_Limits::character_count( $editing->post_title ) > ClassificaMod_Listing_Limits::TITLE_MAX_LENGTH ) : ?> <?php esc_html_e( 'Este valor existente excede o limite; reduza-o para alterá-lo.', 'classificamod-core' ); ?><?php endif; ?></small></p>
             <div class="cm-form-grid"><p><label for="cm-listing-type"><?php esc_html_e( 'O que você está anunciando?', 'classificamod-core' ); ?><select id="cm-listing-type" name="listing_type" required><option value=""><?php esc_html_e( 'Produto ou serviço', 'classificamod-core' ); ?></option><?php foreach ( $types as $term ) : ?><option value="<?php echo esc_attr( $term->term_id ); ?>"><?php echo esc_html( $term->name ); ?></option><?php endforeach; ?></select></label></p><p><label for="cm-listing-category"><?php esc_html_e( 'Categoria', 'classificamod-core' ); ?><select id="cm-listing-category" name="listing_category" required><option value=""><?php esc_html_e( 'Selecione', 'classificamod-core' ); ?></option><?php foreach ( $categories as $term ) : ?><option value="<?php echo esc_attr( $term->term_id ); ?>"><?php echo esc_html( $term->name ); ?></option><?php endforeach; ?></select></label></p><p><label for="cm-listing-condition"><?php esc_html_e( 'Condição', 'classificamod-core' ); ?><select id="cm-listing-condition" name="listing_condition"><option value=""><?php esc_html_e( 'Não informado', 'classificamod-core' ); ?></option><?php foreach ( $conditions as $term ) : ?><option value="<?php echo esc_attr( $term->term_id ); ?>"><?php echo esc_html( $term->name ); ?></option><?php endforeach; ?></select></label></p></div>
