@@ -17,7 +17,8 @@
 .filter-options { display: flex; flex-direction: column; gap: .55rem; }
 .filter-option { display: flex; align-items: center; gap: .55rem; min-width: 0; min-height: 44px; color: var(--cm-gray-dark, #3a3444); font-size: .88rem; overflow-wrap: anywhere; }
 .filter-option input { flex: 0 0 20px; width: 20px; height: 20px; margin: 0; accent-color: var(--cm-primary, #7522ae); }
-.price-inputs { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; gap: .45rem; }
+.price-inputs { display: grid; grid-template-columns: minmax(0, 1fr); gap: .45rem; }
+.price-inputs > span { display: none; }
 .price-inputs input { width: 100%; min-width: 0; }
 .ads-header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem; min-width: 0; margin-bottom: 1.4rem; }
 .ads-header h1, .ads-header h2 { min-width: 0; margin: 0; color: var(--cm-secondary, #1a1723); font-size: 1.4rem; overflow-wrap: anywhere; }
